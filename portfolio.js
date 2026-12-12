@@ -1,3 +1,4 @@
+import { createPen } from "./signature.js";
 import { landscape } from "./horizon.js";
 import "./daylight.js";
 import "./portfolio-content.js";
@@ -25,8 +26,7 @@ let geometry;
 let closingGeometry;
 const twigSets = new Map();
 let frame = 0;
-let signatureStrokes;
-let lastSignatureProgress = -1;
+let renderSignature;
 let introFrame = 0;
 let introRunning = false;
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -38,6 +38,10 @@ function splitLetters(element, bounds, row) {
   const range = document.createRange();
   const style = getComputedStyle(element);
   const font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+  // Anchor the canvas copy to the same font baseline as the DOM text.
+  context.font = font;
+  const metrics = context.measureText("Ağ");
+  const baseline = (metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2;
   const letters = [];
   while (walker.nextNode()) {
     const node = walker.currentNode;
@@ -52,7 +56,7 @@ function splitLetters(element, bounds, row) {
       const distance = Math.abs(x - bounds.width / 2) / bounds.width;
       const order = letters.length;
       letters.push({
-        letter, font, x, y: rect.top - bounds.top + rect.height * .51,
+        letter, font, x: x - (parseFloat(style.letterSpacing) || 0) / 2, y: rect.top - bounds.top + rect.height / 2 + (baseline || 0),
         side: x < bounds.width / 2 ? -1 : 1,
         delay: distance * .035,
         spread: .55 + distance * .57,
@@ -69,7 +73,7 @@ function drawScatteringLetters(letters, progress, width, height) {
   if (progress < 0 || progress >= 1) return;
   context.save();
   context.textAlign = "center";
-  context.textBaseline = "middle";
+  context.textBaseline = "alphabetic";
   for (const piece of letters) {
     const departure = .09 + piece.delay;
     const motion = clamp((progress - departure) / (1 - departure));
@@ -297,46 +301,6 @@ function requestRender() {
   });
 }
 
-function prepareSignature() {
-  if (signatureStrokes) return;
-  const paths = Array.from(signature.querySelectorAll("#signature-traces path"), trace => trace.cloneNode());
-  signature.querySelector(".signature-ink").append(...paths);
-  const nib = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  nib.setAttribute("r","2.7");
-  nib.setAttribute("class","nib");
-  signature.append(nib);
-  let total = 0;
-  signatureStrokes = paths.map(path => {
-    total += Number(path.dataset.lift || 0) * .22;
-    const start = total;
-    const length = Math.max(16, path.getTotalLength());
-    total += length;
-    return { path, start, length };
-  });
-  for (const stroke of signatureStrokes) {
-    stroke.start /= total;
-    stroke.length /= total;
-  }
-}
-
-function renderSignature(progress) {
-  if (progress === lastSignatureProgress) return;
-  lastSignatureProgress = progress;
-  const nib = signature.querySelector(".nib");
-  nib.style.opacity = "0";
-  for (const { path, start, length } of signatureStrokes) {
-    const visible = clamp((progress - start) / length);
-    if (visible > 0 && visible < 1) {
-      const point = path.getPointAtLength(visible * path.getTotalLength());
-      nib.setAttribute("cx",point.x);
-      nib.setAttribute("cy",point.y);
-      nib.style.opacity = "1";
-    }
-    path.style.opacity = visible > 0 ? "1" : "0";
-    path.style.strokeDashoffset = String(1 - visible);
-  }
-}
-
 function finishIntro() {
   cancelAnimationFrame(introFrame);
   introFrame = 0;
@@ -346,14 +310,15 @@ function finishIntro() {
 }
 
 function startIntro() {
+  renderSignature = createPen(signature);
   introRunning = true;
   document.documentElement.classList.add("signing");
   let began;
   function draw(now) {
     began ??= now;
     const elapsed = now - began;
-    renderSignature(clamp((elapsed - 320) / 4950));
-    const blend = ease(clamp((elapsed - 5520) / 840));
+    renderSignature(clamp((elapsed - 280) / 5330));
+    const blend = ease(clamp((elapsed - 6010) / 990));
     signature.style.opacity = String(1 - blend);
     copy.style.opacity = String(blend);
     if (blend > 0) {
@@ -363,7 +328,7 @@ function startIntro() {
       drawLandscape(context, geometry, 0, 0, blend);
       cue.style.opacity = String(blend);
     }
-    if (elapsed < 6360) introFrame = requestAnimationFrame(draw);
+    if (elapsed < 7000) introFrame = requestAnimationFrame(draw);
     else finishIntro();
   }
   introFrame = requestAnimationFrame(draw);
@@ -390,7 +355,6 @@ function updateMotion({ preservePosition = true } = {}) {
   document.documentElement.dataset.motion = enabled ? "on" : "off";
   document.dispatchEvent(new Event("portfolio:motion"));
   if (enabled) {
-    prepareSignature();
     geometry = undefined;
     closingGeometry = undefined;
     requestRender();

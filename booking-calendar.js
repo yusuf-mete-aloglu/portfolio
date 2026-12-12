@@ -20,7 +20,11 @@ function loadCalendar() {
   const labelFrame = new MutationObserver(() => {
     const frame = mount.querySelector("iframe");
     if (!frame) return;
-    frame.title = "Cal.com booking calendar";
+    const label = () => {
+      frame.title = document.documentElement.lang === "tr" ? "Cal.com görüşme takvimi" : "Cal.com booking calendar";
+    };
+    label();
+    document.addEventListener("portfolio:language", label);
     mount.hidden = false;
     labelFrame.disconnect();
   });

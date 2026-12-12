@@ -138,6 +138,37 @@ function sun(ctx,w,h,colors,x,y,r) {
   ctx.fill();
 }
 
+// A pair of short trails only appears on the return journey.
+// Their position follows the scroll, including when the visitor turns back.
+function meteors(ctx, w, h, progress) {
+  ctx.save();
+  for (const [start, x, y, span] of [[.56, .82, .055, .25], [.71, .39, .09, .16]]) {
+    const t = (progress - start) / .21;
+    if (t <= 0 || t >= 1) continue;
+    const headX = w * (x - t * span);
+    const headY = h * (y + t * .16);
+    const tailX = headX + span * w * .45;
+    const tailY = headY - .072 * h;
+    ctx.globalAlpha = Math.sin(t * Math.PI) ** 2;
+    const trail = ctx.createLinearGradient(headX, headY, tailX, tailY);
+    trail.addColorStop(0, "#fff6d7");
+    trail.addColorStop(1, "rgba(255,205,148,0)");
+    ctx.strokeStyle = trail;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(headX, headY);
+    ctx.lineTo(tailX, tailY);
+    ctx.stroke();
+    ctx.fillStyle = "#fffde4";
+    ctx.shadowColor = "#ffcf93";
+    ctx.shadowBlur = 7;
+    ctx.beginPath();
+    ctx.arc(headX, headY, 1.8, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 // Cache the expensive pen strokes. Only translation and light change while scrolling.
 export function landscape(w,h,evening) {
   const colors=palette(evening ? 0 : 1);
@@ -166,6 +197,7 @@ export function landscape(w,h,evening) {
   let texture;
   return function paint(ctx,approach,travel) {
     ctx.drawImage(background,0,0,w,h);
+    if (evening) meteors(ctx, w, h, 1 - travel);
     const r0=Math.min(w*.17,h*.138);
     const r=r0*(Math.hypot(w,h)*.58/r0)**approach;
     sun(ctx,w,h,colors,w*.5,h*(.596-.096*approach),r);

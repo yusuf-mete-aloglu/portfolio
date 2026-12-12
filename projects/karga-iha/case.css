@@ -21,7 +21,7 @@
 .case-intro .eyebrow { color: var(--case-mint); }
 .case-intro h1, .case-page h2 {
   font: 475 clamp(3.8rem, 8.1vw, 7.9rem)/.95 var(--serif);
-  letter-spacing: -.069em;
+  letter-spacing: -.042em;
   margin: 0;
 }
 .case-intro > p:not(.eyebrow) {
