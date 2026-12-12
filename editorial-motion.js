@@ -53,6 +53,9 @@ function trackProjectCover(cover) {
     const x = (position.x - box.left) / box.width - .5;
     const y = (position.y - box.top) / box.height - .5;
     cover.dataset.tracking = "";
+    const bound = (n, extent, margin) => Math.max(margin, Math.min(extent - margin, n));
+    cover.style.setProperty("--badge-x", bound(position.x - box.left, box.width, 62) + "px");
+    cover.style.setProperty("--badge-y", bound(position.y - box.top - 32, box.height, 28) + "px");
     cover.style.setProperty("--tilt-x", Math.round(x * 16) + "px");
     cover.style.setProperty("--tilt-y", Math.round(y * 10) + "px");
   }

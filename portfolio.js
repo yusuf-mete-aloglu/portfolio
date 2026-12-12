@@ -207,13 +207,14 @@ function drawLandscape(ctx, art, approach, travel, opacity = 1) {
 function drawTumbleweed(context, progress, art, reverse = false) {
   if (progress < 0 || progress >= 1) return;
   const { width, radius, twigs } = art;
-  const travel = .58 * progress + .42 * ease(progress);
+  const travel = .75 * progress + .25 * ease(progress);
   const direction = reverse ? -1 : 1;
   const left = -radius * 1.15;
   const distance = width + radius * 2.53;
   const x = reverse ? left + distance * (1 - travel) : left + distance * travel;
   const angle = direction * distance * travel / (radius * .82);
-  const hop = Math.sin(travel * Math.PI * 4) ** 2;
+  // A stronger gust at the centre, with shorter bounces at either end.
+  const hop = Math.abs(Math.sin(travel * Math.PI * 4)) ** 1.35;
   const lift = (.20 + .28 * Math.sin(travel * Math.PI)) * radius;
   const size = radius * (.8 + (reverse ? 1 - travel : travel) * .2);
   const opacity = ease(clamp(travel / .14));
@@ -269,7 +270,7 @@ function renderOpening() {
   drawLandscape(context, geometry, approach, progress);
   cue.style.opacity = String(1 - ease(clamp(progress / .085)));
   drawScatteringLetters(letters, scatter, width, height);
-  drawTumbleweed(context, segment(.23, .875), geometry);
+  drawTumbleweed(context, segment(.205, .885), geometry);
   paintPaper(context, width, height, ease(clamp(segment(.88, 1))));
 }
 
@@ -288,7 +289,7 @@ function renderClosing() {
   const segment = (start, end) => (progress - start) / (end - start);
   closingContext.clearRect(0, 0, width, height);
   drawLandscape(closingContext, closingGeometry, 1 - ease(clamp(segment(.045,.755))), 1-progress);
-  drawTumbleweed(closingContext, segment(.21, .91), closingGeometry, true);
+  drawTumbleweed(closingContext, segment(.195, .93), closingGeometry, true);
   paintPaper(closingContext, width, height, ease(clamp(segment(.92, 1))));
 }
 
@@ -317,9 +318,10 @@ function startIntro() {
   function draw(now) {
     began ??= now;
     const elapsed = now - began;
-    renderSignature(clamp((elapsed - 280) / 5330));
-    const blend = ease(clamp((elapsed - 6010) / 990));
-    signature.style.opacity = String(1 - blend);
+    renderSignature(clamp((elapsed - 220) / 4650));
+    const blend = ease(clamp((elapsed - 5250) / 900));
+    signature.style.opacity = String(1 - ease(clamp(blend * 1.42)));
+    signature.style.scale = String(1 + blend * .05);
     copy.style.opacity = String(blend);
     if (blend > 0) {
       geometry ??= measureScene();
@@ -328,7 +330,7 @@ function startIntro() {
       drawLandscape(context, geometry, 0, 0, blend);
       cue.style.opacity = String(blend);
     }
-    if (elapsed < 7000) introFrame = requestAnimationFrame(draw);
+    if (blend < 1) introFrame = requestAnimationFrame(draw);
     else finishIntro();
   }
   introFrame = requestAnimationFrame(draw);

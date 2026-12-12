@@ -13,7 +13,7 @@
   <title>Yusuf Mete Aloğlu</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preload" href="./assets/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./portfolio.css?v=ink">
+  <link rel="stylesheet" href="./portfolio.css?v=trails">
   <script>
     if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("intro-pending");
@@ -21,10 +21,11 @@
     }
   </script>
   <script src="./assets/lenis/lenis.min.js" defer></script>
-  <script src="./portfolio.js?v=ink" type="module"></script>
+  <script src="./portfolio.js?v=trails" type="module"></script>
   <script src="./booking-calendar.js?v=light" type="module"></script>
 </head>
 <body>
+  <span hidden id="tab-note" data-copy="tabNote">Opens in a new tab</span>
   <a class="skip-link" href="#work" data-copy="skip">Skip to content</a>
 
 
@@ -41,14 +42,14 @@
             <defs>
               <g id="signature-traces">
                 <!-- Yusuf -->
-                <path pathLength="1" stroke-width="2.5" d="M7 49C-1 23 53 -25 60 -5C65 9 15 71 38 72C55 73 87 9 98 3"/>
+                <path pathLength="1" stroke-width="2.5" d="M15 45C-8 30 60 -23 64 -6C69 12 14 76 39 71C61 65 84 12 98 3"/>
                 <path pathLength="1" stroke-width="3.8" d="M98 3C88 16 52 125 21 137C-1 146 -6 122 23 107C43 96 65 89 76 74"/>
                 <path pathLength="1" stroke-width="2.9" d="M76 74C82 68 89 54 93 51C92 60 79 79 85 83C91 88 104 71 112 54C107 65 103 79 108 81C112 83 120 75 125 67"/>
                 <path pathLength="1" stroke-width="2.7" d="M125 67C130 60 134 53 132 50C128 45 124 54 128 60C133 67 138 68 135 76C132 84 121 85 121 80C122 75 136 82 149 68"/>
                 <path pathLength="1" stroke-width="2.8" d="M149 68C153 62 158 53 161 51C158 61 148 78 155 81C161 85 173 70 180 53C176 65 173 77 178 79C184 81 194 70 202 57"/>
                 <path pathLength="1" stroke-width="3.1" d="M202 57C213 41 227 19 223 12C218 3 206 19 199 41C190 69 184 106 172 105C163 105 174 89 190 78C203 69 214 64 226 62"/>
                 <!-- Mete -->
-                <path pathLength="1" stroke-width="2.4" data-lift="80" d="M223 48C236 23 296 -26 286 3C283 11 279 21 274 29"/>
+                <path pathLength="1" stroke-width="2.4" data-lift="80" d="M224 46C241 12 299 -19 286 4C282 12 279 21 274 29"/>
                 <path pathLength="1" stroke-width="3.6" d="M274 29C270 45 256 67 251 78C263 61 281 31 293 24C308 15 296 45 286 67C298 49 310 23 322 19C335 14 322 47 314 67C310 78 317 83 326 76C331 72 336 67 341 62"/>
                 <path pathLength="1" stroke-width="2.7" d="M341 62C349 51 359 48 358 55C357 61 350 65 340 64C333 80 348 84 363 72C371 65 376 56 383 44"/>
                 <path pathLength="1" stroke-width="3.2" d="M383 44C391 30 394 29 389 42C383 55 372 73 379 78C385 82 397 69 402 62"/>
@@ -63,7 +64,7 @@
                 <path pathLength="1" stroke-width="2.9" d="M592 66C605 54 624 30 624 17C624 8 616 13 609 26C598 46 591 69 598 75C603 81 614 71 623 59"/>
                 <path pathLength="1" stroke-width="2.8" d="M623 59C620 66 615 74 620 77C626 82 639 69 646 54C641 66 637 74 643 77C649 81 663 69 672 59"/>
                 <path pathLength="1" stroke-width="2" data-lift="65" d="M568 43C570 49 577 50 585 41"/>
-                <path pathLength="1" data-flourish="" stroke-width="1.85" data-lift="65" d="M672 59C691 31 682 88 623 103C516 131 270 67 96 133C58 147 121 146 178 136C267 120 324 118 376 121"/>
+                <path pathLength="1" data-flourish="" stroke-width="1.85" data-lift="65" d="M672 59C690 39 668 91 617 100C491 124 277 79 123 129C92 139 116 145 145 139C231 121 314 116 391 120"/>
               </g>
             </defs>
             <use class="signature-guide" href="#signature-traces"/>
@@ -110,14 +111,14 @@
                 </div>
                 <div class="project-summary">
                   <p data-copy="projectTeaser">A bilingual website introducing a student team, its identity, and its areas of study.</p>
-                  <a class="text-link" href="./projects/karga-iha/">
-                    <span data-copy="viewCase">Explore the project</span><span aria-hidden="true">→</span>
+                  <a class="text-link" href="./projects/karga-iha/" target="_blank" rel="noopener" aria-describedby="tab-note">
+                    <span data-copy="viewCase">Explore the project</span><span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
-              <a class="project-cover" href="./projects/karga-iha/" aria-label="Open the Karga İHA project details" data-label="projectLink" data-reveal data-tilt>
+              <a class="project-cover" href="./projects/karga-iha/" target="_blank" rel="noopener" aria-describedby="tab-note" aria-label="Open the Karga İHA project details" data-label="projectLink" data-reveal data-tilt>
                 <img src="./assets/karga-iha-cover.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
-                <span class="project-arrow" aria-hidden="true">→</span>
+                <span class="project-arrow" aria-hidden="true">↗ <span data-copy="peek">View</span></span>
               </a>
             </article>
           </div>
@@ -137,10 +138,10 @@
           <div class="booking-calendar" id="booking-calendar" data-booking-path="yusuf-mete-aloglu-wzncqm/30-dakika" hidden></div>
           <footer class="contact-footer" data-reveal>
             <p class="footer-label" data-copy="socials">Socials</p>
-            <a class="footer-links" href="https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/">
+            <a class="footer-links" href="https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/" target="_blank" rel="noopener" aria-describedby="tab-note">
               <span data-copy="links">All links</span><span aria-hidden="true">↗</span>
             </a>
-            <a class="footer-email" href="mailto:ymetealoglu@gmail.com">ymetealoglu@gmail.com</a>
+            <a class="footer-email" href="mailto:ymetealoglu@gmail.com" target="_blank" rel="noopener" aria-describedby="tab-note">ymetealoglu@gmail.com</a>
           </footer>
         </div>
       </section>

@@ -1,4 +1,6 @@
 const turkishCopy = {
+  tabNote: "Yeni sekmede açılır",
+  peek: "İncele",
   skip: "İçeriğe atla",
   language: "Site dili",
   slogan: "Merak et. Üret. Geliştir.",
@@ -51,6 +53,14 @@ const labels = [...document.querySelectorAll("[data-label]")].map(element => ({
 function setLanguage(locale) {
   const key = locale === "tr" ? "turkish" : "english";
   document.documentElement.lang = locale;
+  // A new tab with noopener has its own session, so carry the locale explicitly.
+  for (const link of document.querySelectorAll('a[target="_blank"]')) {
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.protocol === "mailto:") continue;
+    if (locale === "tr") url.searchParams.set("lang", "tr");
+    else url.searchParams.delete("lang");
+    link.href = url.href;
+  }
   for (const entry of content) entry.element.textContent = entry[key];
   for (const entry of labels) entry.element.setAttribute("aria-label", entry[key]);
   for (const choice of language.querySelectorAll("button")) {
@@ -62,12 +72,19 @@ let locale = "en";
 try {
   if (sessionStorage.getItem("portfolio-language") === "tr") locale = "tr";
 } catch {}
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+if (requestedLanguage === "tr" || requestedLanguage === "en") locale = requestedLanguage;
 setLanguage(locale);
 language.hidden = false;
 language.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button || document.documentElement.lang === button.value) return;
   setLanguage(button.value);
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang")) {
+    url.searchParams.delete("lang");
+    history.replaceState(history.state, "", url);
+  }
   try {
     sessionStorage.setItem("portfolio-language", button.value);
   } catch {}

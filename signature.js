@@ -13,7 +13,7 @@ function sample(trace) {
     const speed = Math.hypot(dx, dy) || 1;
     const pressure = Math.max(0, (dy - dx * .25) / speed);
     const taper = flourish ? Math.min(1, (count - i) / 155) : 1;
-    const radius = width * (flourish ? .56 : .18 + pressure * .64) * taper;
+    const radius = width * (flourish ? .34 + .32 * Math.sin(Math.PI * i / count) : .19 + pressure * .63) * taper;
     const x = -dy / speed * radius, y = dx / speed * radius;
     const p = points[i];
     left.push((p.x + x).toFixed(2) + "," + (p.y + y).toFixed(2));
@@ -33,6 +33,7 @@ export function createPen(svg) {
   const strokes = Array.from(svg.querySelectorAll("#signature-traces path"), trace => {
     const data = sample(trace);
     const path = element("path");
+    if (trace.hasAttribute("data-flourish")) path.classList.add("flourish");
     ink.append(path);
     total += Number(trace.dataset.lift || 0) * .8;
     const start = total;
