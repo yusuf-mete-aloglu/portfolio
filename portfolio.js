@@ -1,3 +1,5 @@
+import { landscape } from "./horizon.js";
+import "./daylight.js";
 import "./portfolio-content.js";
 import "./editorial-motion.js";
 import "./smooth-scroll.js";
@@ -5,6 +7,7 @@ import "./smooth-scroll.js";
 const hero = document.querySelector(".hero");
 const canvas = hero.querySelector("canvas");
 const scene = hero.querySelector(".hero-scene");
+const cue = hero.querySelector(".scroll-cue");
 const title = hero.querySelector("h1");
 const slogan = hero.querySelector(".slogan");
 const context = canvas.getContext("2d");
@@ -28,7 +31,7 @@ let introFrame = 0;
 let introRunning = false;
 const clamp = value => Math.min(1, Math.max(0, value));
 const ease = value => value * value * (3 - 2 * value);
-const random = (low, high) => low + Math.random() * (high - low);
+
 
 function splitLetters(element, bounds, row) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -51,9 +54,9 @@ function splitLetters(element, bounds, row) {
       letters.push({
         letter, font, x, y: rect.top - bounds.top + rect.height * .51,
         side: x < bounds.width / 2 ? -1 : 1,
-        delay: Math.min(.2, distance * .28 + (order % 3) * .016),
-        spread: .51 + (order % 5) * .07,
-        lift: row * (.025 + (order % 4) * .027),
+        delay: distance * .035,
+        spread: .55 + distance * .57,
+        lift: row * (.05 + (order % 4) * .046),
         spin: ((order % 6) - 2.5) * .17,
         color: style.color,
       });
@@ -70,7 +73,7 @@ function drawScatteringLetters(letters, progress, width, height) {
   for (const piece of letters) {
     const departure = .09 + piece.delay;
     const motion = clamp((progress - departure) / (1 - departure));
-    const travel = 1 - (1 - motion) ** 1.75;
+    const travel = ease(motion);
     context.globalAlpha = ease(clamp(progress * 11)) * (1 - ease(clamp((motion - .34) / .66)));
     context.font = piece.font;
     context.fillStyle = piece.color;
@@ -85,6 +88,8 @@ function drawScatteringLetters(letters, progress, width, height) {
 }
 
 function makeTwigs(count) {
+  let seed = 71;
+  const random = (low, high) => low + ((seed = seed * 16807 % 2147483647) / 2147483647) * (high - low);
   // Adapt the Links page's curved twigs to a single, binary-textured tumbleweed.
   return Array.from({ length: count }, (_, index) => ({
     start: random(0, Math.PI * 2),
@@ -126,6 +131,17 @@ function drawWeed(context, x, y, radius, angle, twigs, opacity = 1) {
       Math.sin(start + sweep) * tip,
     );
     context.stroke();
+    // Small forks break up the smooth arcs along the silhouette.
+    if (index % 2 === 0) {
+      const end = start + sweep;
+      const fork = end + bend * .47;
+      context.lineWidth *= .83;
+      context.beginPath();
+      context.moveTo(Math.cos(end)*tip, Math.sin(end)*tip);
+      context.lineTo(Math.cos(fork)*tip*.81, Math.sin(fork)*tip*.81);
+      context.lineTo(Math.cos(fork+.13)*tip*.96, Math.sin(fork+.13)*tip*.96);
+      context.stroke();
+    }
     if (index % 3 === 0 && depth > .37) {
       context.fillStyle = color;
       context.font = "7px monospace";
@@ -139,7 +155,7 @@ function drawGroundShadow(context, x, y, radius, lift, opacity) {
   const reach = radius * (1.45 + lift * .24);
   context.save();
   context.globalAlpha = opacity;
-  context.translate(x, y + radius * .62);
+  context.translate(x, y + radius * .86);
   context.scale(1, .15);
   const shade = context.createRadialGradient(0, 0, 0, 0, 0, reach);
   shade.addColorStop(0, "rgba(8, 4, 2, " + (.46 - lift * .26) + ")");
@@ -152,95 +168,64 @@ function drawGroundShadow(context, x, y, radius, lift, opacity) {
 function measureSurface(chapter, surface, pixels, paint) {
   const bounds = surface.getBoundingClientRect();
   const small = compact.matches;
-  const ratio = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
+  const ratio = Math.min(devicePixelRatio || 1, small ? 1.5 : 2, Math.sqrt(3500000 / (bounds.width * bounds.height)));
   pixels.width = Math.round(bounds.width * ratio);
   pixels.height = Math.round(bounds.height * ratio);
   paint.setTransform(ratio, 0, 0, ratio, 0, 0);
-  if (!twigSets.has(small)) twigSets.set(small, makeTwigs(small ? 34 : 52));
+  if (!twigSets.has(small)) twigSets.set(small, makeTwigs(small ? 56 : 84));
 
   return {
     bounds,
     width: bounds.width,
     height: bounds.height,
     distance: Math.max(1, chapter.offsetHeight - surface.offsetHeight),
-    radius: Math.min(small ? 60 : 124, bounds.width * .135),
-    lane: bounds.height * .635,
+    radius: Math.min(bounds.height * .127, bounds.width * .135),
     twigs: twigSets.get(small),
   };
 }
 
 function measureScene() {
   const surface = measureSurface(hero, scene, canvas, context);
-  const titleBounds = title.getBoundingClientRect();
-  const sloganBounds = slogan.getBoundingClientRect();
   return {
     ...surface,
-    sunCenter: (titleBounds.bottom + sloganBounds.top) * .5 - surface.bounds.top,
     letters: [...splitLetters(title, surface.bounds, -1), ...splitLetters(slogan, surface.bounds, 1)],
   };
 }
 
-function drawSun(context, width, height, { presence, approach, centerY }) {
-  if (presence <= 0) return;
-  const startRadius = Math.min(width, height) * .112;
-  const coverRadius = Math.hypot(width, height) * .56;
-  const radius = startRadius * (coverRadius / startRadius) ** approach;
-  const x = width * .5;
-  const y = centerY + (height * .5 - centerY) * approach;
-  const horizon = centerY + (height * 1.06 - centerY) * ease(clamp(approach / .82));
-
-  // A soft, low glow first separates the sun from the dark horizon.
-  context.save();
-  context.translate(x, centerY);
-  context.scale(1, .24);
-  const hazeRadius = Math.max(radius * 2.6, width * .38);
-  const haze = context.createRadialGradient(0, 0, 0, 0, 0, hazeRadius);
-  haze.addColorStop(0, "rgba(255, 163, 91, .32)");
-  haze.addColorStop(.37, "rgba(198, 92, 45, .16)");
-  haze.addColorStop(1, "rgba(198, 92, 45, 0)");
-  context.globalAlpha = presence * (1 - approach * .65);
-  context.fillStyle = haze;
-  context.fillRect(-hazeRadius, -hazeRadius, hazeRadius * 2, hazeRadius * 2);
-  context.restore();
-
-  context.save();
-  context.globalAlpha = presence;
-  const bloomSize = radius * (1.95 - approach * .53);
-  const bloom = context.createRadialGradient(x, y, radius * .58, x, y, bloomSize);
-  bloom.addColorStop(0, "rgba(255, 181, 101, .55)");
-  bloom.addColorStop(.4, "rgba(246, 128, 68, .19)");
-  bloom.addColorStop(1, "rgba(218, 96, 55, 0)");
-  context.fillStyle = bloom;
-  context.fillRect(x - bloomSize, y - bloomSize, bloomSize * 2, bloomSize * 2);
-
-  context.beginPath();
-  context.rect(0, 0, width, horizon);
-  context.clip();
-
-  const light = context.createLinearGradient(x, y - radius, x, y + radius);
-  light.addColorStop(0, "#fff8df");
-  light.addColorStop(.56, "#ffe0a1");
-  light.addColorStop(1, "#f4a569");
-  context.fillStyle = light;
-  context.beginPath();
-  context.arc(x, y, radius, 0, Math.PI * 2);
-  context.fill();
-  context.restore();
+function drawLandscape(ctx, art, approach, travel, opacity = 1) {
+  art.paint ??= landscape(art.width, art.height, ctx === closingContext);
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  art.paint(ctx, approach, travel);
+  ctx.restore();
 }
 
 function drawTumbleweed(context, progress, art, reverse = false) {
   if (progress < 0 || progress >= 1) return;
-  const { width, radius, lane, twigs } = art;
-  const travel = ease(progress);
+  const { width, radius, twigs } = art;
+  const travel = .58 * progress + .42 * ease(progress);
   const direction = reverse ? -1 : 1;
   const left = -radius * 1.15;
   const distance = width + radius * 2.53;
   const x = reverse ? left + distance * (1 - travel) : left + distance * travel;
-  const angle = direction * distance * travel / (radius * .71);
+  const angle = direction * distance * travel / (radius * .82);
   const hop = Math.sin(travel * Math.PI * 4) ** 2;
   const lift = (.20 + .28 * Math.sin(travel * Math.PI)) * radius;
-  const size = radius * (.68 + (reverse ? 1 - travel : travel) * .32);
+  const size = radius * (.8 + (reverse ? 1 - travel : travel) * .2);
   const opacity = ease(clamp(travel / .14));
+  const lane = art.height * .89 - size * .86;
+  // Wind lifts a short wake of fine sand on each landing.
+  context.save();
+  context.fillStyle = "#ffe4ae";
+  for (let i=1; i<=60; i++) {
+    const age=(i*.618 + travel*5)%1;
+    const drift=(.3 + age*(1.1 + (i%7)*.23))*size;
+    context.globalAlpha=opacity*(1-age)*.65;
+    context.beginPath();
+    context.arc(x-direction*drift, lane+size*(.85-age*(.2+i%11*.088)), .6+i%5*.25, 0, Math.PI*2);
+    context.fill();
+  }
+  context.restore();
   drawGroundShadow(context, x, lane, size, hop, opacity);
   drawWeed(context, x, lane - hop * lift, size, angle, twigs, opacity);
 }
@@ -248,17 +233,27 @@ function drawTumbleweed(context, progress, art, reverse = false) {
 function paintPaper(context, width, height, opacity) {
   if (opacity <= 0) return;
   context.save();
+  const fade = context.createLinearGradient(0, 0, 0, height);
+  fade.addColorStop(0, "rgba(255,255,255,0)");
+  fade.addColorStop(.58, "rgba(255,255,255,.38)");
+  fade.addColorStop(1, paper);
   context.globalAlpha = opacity;
-  context.fillStyle = paper;
+  context.fillStyle = fade;
   context.fillRect(0, 0, width, height);
   context.restore();
 }
 
 function renderOpening() {
-  if (introRunning || scene.getBoundingClientRect().bottom <= 0) return;
+  if (introRunning) return;
+  if (scene.getBoundingClientRect().bottom <= 0) {
+    geometry = undefined;
+    return;
+  }
   geometry ??= measureScene();
-  const { width, height, distance, letters, sunCenter } = geometry;
+  const { width, height, distance, letters } = geometry;
   const progress = clamp(-hero.getBoundingClientRect().top / distance);
+  if (geometry.progress === progress) return;
+  geometry.progress = progress;
   const segment = (start, end) => (progress - start) / (end - start);
   const scatter = segment(.098, .32);
   const dissolve = 1 - ease(clamp(scatter * 11));
@@ -266,32 +261,31 @@ function renderOpening() {
   signature.style.opacity = "0";
   copy.style.opacity = String(dissolve);
   context.clearRect(0, 0, width, height);
-  drawSun(context, width, height, {
-    centerY: sunCenter,
-    presence: .66 + .34 * ease(clamp(progress / .17)),
-    approach: .055 * ease(clamp(segment(.04, .21))) + .945 * ease(clamp(segment(.31, .955))),
-  });
+  const approach = .06 * ease(clamp(segment(.04,.23))) + .94 * ease(clamp(segment(.32,.96)));
+  drawLandscape(context, geometry, approach, progress);
+  cue.style.opacity = String(1 - ease(clamp(progress / .085)));
   drawScatteringLetters(letters, scatter, width, height);
   drawTumbleweed(context, segment(.23, .875), geometry);
-  paintPaper(context, width, height, ease(clamp(segment(.94, 1))));
+  paintPaper(context, width, height, ease(clamp(segment(.88, 1))));
 }
 
 function renderClosing() {
   if (!closing.classList.contains("has-motion")) return;
   const rect = closing.getBoundingClientRect();
-  if (rect.top >= innerHeight || rect.bottom <= 0) return;
+  if (rect.top >= innerHeight || rect.bottom <= 0) {
+    closingGeometry = undefined;
+    return;
+  }
   closingGeometry ??= measureSurface(closing, closingScene, closingCanvas, closingContext);
   const { width, height, distance } = closingGeometry;
   const progress = clamp(-rect.top / distance);
+  if (closingGeometry.progress === progress) return;
+  closingGeometry.progress = progress;
   const segment = (start, end) => (progress - start) / (end - start);
   closingContext.clearRect(0, 0, width, height);
-  drawSun(closingContext, width, height, {
-    centerY: height * .62,
-    presence: 1 - ease(clamp(segment(.86, .99))),
-    approach: 1 - ease(clamp(segment(.045, .755))),
-  });
+  drawLandscape(closingContext, closingGeometry, 1 - ease(clamp(segment(.045,.755))), 1-progress);
   drawTumbleweed(closingContext, segment(.21, .91), closingGeometry, true);
-  paintPaper(closingContext, width, height, ease(clamp(segment(.91, 1))));
+  paintPaper(closingContext, width, height, ease(clamp(segment(.92, 1))));
 }
 
 function requestRender() {
@@ -307,6 +301,10 @@ function prepareSignature() {
   if (signatureStrokes) return;
   const paths = Array.from(signature.querySelectorAll("#signature-traces path"), trace => trace.cloneNode());
   signature.querySelector(".signature-ink").append(...paths);
+  const nib = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  nib.setAttribute("r","2.7");
+  nib.setAttribute("class","nib");
+  signature.append(nib);
   let total = 0;
   signatureStrokes = paths.map(path => {
     total += Number(path.dataset.lift || 0) * .22;
@@ -324,8 +322,16 @@ function prepareSignature() {
 function renderSignature(progress) {
   if (progress === lastSignatureProgress) return;
   lastSignatureProgress = progress;
+  const nib = signature.querySelector(".nib");
+  nib.style.opacity = "0";
   for (const { path, start, length } of signatureStrokes) {
     const visible = clamp((progress - start) / length);
+    if (visible > 0 && visible < 1) {
+      const point = path.getPointAtLength(visible * path.getTotalLength());
+      nib.setAttribute("cx",point.x);
+      nib.setAttribute("cy",point.y);
+      nib.style.opacity = "1";
+    }
     path.style.opacity = visible > 0 ? "1" : "0";
     path.style.strokeDashoffset = String(1 - visible);
   }
@@ -335,11 +341,13 @@ function finishIntro() {
   cancelAnimationFrame(introFrame);
   introFrame = 0;
   introRunning = false;
+  document.documentElement.classList.remove("signing");
   requestRender();
 }
 
 function startIntro() {
   introRunning = true;
+  document.documentElement.classList.add("signing");
   let began;
   function draw(now) {
     began ??= now;
@@ -350,9 +358,10 @@ function startIntro() {
     copy.style.opacity = String(blend);
     if (blend > 0) {
       geometry ??= measureScene();
-      const { width, height, sunCenter } = geometry;
+      const { width, height } = geometry;
       context.clearRect(0, 0, width, height);
-      drawSun(context, width, height, { centerY: sunCenter, presence: blend * .66, approach: 0 });
+      drawLandscape(context, geometry, 0, 0, blend);
+      cue.style.opacity = String(blend);
     }
     if (elapsed < 6360) introFrame = requestAnimationFrame(draw);
     else finishIntro();
@@ -361,14 +370,22 @@ function startIntro() {
 }
 
 function onScroll() {
-  if (introRunning && scrollY > innerHeight * .45) finishIntro();
+  if (introRunning && scrollY > 32) finishIntro();
   requestRender();
+}
+
+function renderStill() {
+  if (!context) return;
+  const art = measureSurface(hero, scene, canvas, context);
+  drawLandscape(context, art, 0, 0);
+  cue.style.opacity = "1";
 }
 
 function updateMotion({ preservePosition = true } = {}) {
   const contentTop = content.getBoundingClientRect().top;
   const enabled = Boolean(context && !reducedMotion.matches);
   hero.classList.toggle("has-motion", enabled);
+  hero.classList.toggle("has-landscape", Boolean(context));
   closing.classList.toggle("has-motion", enabled && Boolean(closingContext));
   document.documentElement.dataset.motion = enabled ? "on" : "off";
   document.dispatchEvent(new Event("portfolio:motion"));
@@ -382,7 +399,8 @@ function updateMotion({ preservePosition = true } = {}) {
     cancelAnimationFrame(frame);
     frame = 0;
     for (const element of [signature, copy]) element.style.removeProperty("opacity");
-    context?.clearRect(0, 0, canvas.width, canvas.height);
+    geometry = closingGeometry = undefined;
+    renderStill();
   }
   if (preservePosition && contentTop <= 1) {
     window.scrollBy({ top: content.getBoundingClientRect().top - contentTop, behavior: "instant" });
@@ -391,6 +409,7 @@ function updateMotion({ preservePosition = true } = {}) {
 
 if (context) {
   const remeasure = () => {
+    if (reducedMotion.matches) return renderStill();
     geometry = undefined;
     closingGeometry = undefined;
     requestRender();

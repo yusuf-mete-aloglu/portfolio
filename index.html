@@ -12,7 +12,7 @@
   <meta property="og:description" content="Web projects and contact information.">
   <title>Yusuf Mete Aloğlu</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./portfolio.css?v=return">
+  <link rel="stylesheet" href="./portfolio.css?v=horizon">
   <script>
     if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("intro-pending");
@@ -20,7 +20,7 @@
     }
   </script>
   <script src="./assets/lenis/lenis.min.js" defer></script>
-  <script src="./portfolio.js?v=return" type="module"></script>
+  <script src="./portfolio.js?v=horizon" type="module"></script>
   <script src="./booking-calendar.js?v=light" type="module"></script>
 </head>
 <body>
@@ -74,18 +74,27 @@
           </div>
         </div>
         <canvas class="hero-motion" aria-hidden="true"></canvas>
+        <div class="scroll-cue" aria-hidden="true"><span data-copy="scroll">Scroll</span><i></i></div>
       </div>
     </section>
 
     <div class="portfolio-content" id="work" tabindex="-1">
       <section class="about-section section shell" id="about" aria-labelledby="about-title">
         <div class="about-copy">
-          <div class="about-title-frame">
-            <h2 id="about-title" data-reveal="about-title" data-copy="about">About</h2>
-          </div>
-          <p data-reveal="about-copy" data-copy="bio">I’m Yusuf Mete Aloğlu. This is where I share my web projects and what I learn while building them.</p>
-
+          <h2 id="about-title" data-reveal data-copy="about">About</h2>
+          <p data-reveal="about-copy" data-copy="bio">I’m Yusuf Mete Aloğlu. I build websites and experiment with how they move.</p>
+          <p data-reveal data-copy="process">The landscape here is drawn in code. Every ridge moves at a different speed as you scroll.</p>
+          <svg class="sign-off" viewBox="0 0 688 155" fill="none" aria-hidden="true"><use href="#signature-traces"/></svg>
         </div>
+        <figure class="daylight" hidden data-reveal>
+          <canvas width="960" height="720" aria-hidden="true"></canvas>
+          <figcaption>
+            <label for="time" data-copy="light">Move the sun</label>
+            <button type="button" class="save-print"><span data-copy="save">Save print</span> <span aria-hidden="true">↓</span></button>
+          </figcaption>
+          <input id="time" type="range" min="0" max="100" value="24">
+          <div class="endpoints" aria-hidden="true"><span data-copy="dawn">Dawn</span><span data-copy="dusk">Dusk</span></div>
+        </figure>
       </section>
 
       <div class="work-band" id="projects">
@@ -124,6 +133,7 @@
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
         <div class="contact-inner shell">
           <h2 id="contact-title" data-reveal data-copy="contact">Contact</h2>
+          <a class="meeting-link" href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika"><span data-copy="meeting">Book a 30-minute call</span> ↗</a>
           <div class="booking-calendar" id="booking-calendar" data-booking-path="yusuf-mete-aloglu-wzncqm/30-dakika" hidden></div>
           <footer class="contact-footer" data-reveal>
             <p class="footer-label" data-copy="socials">Socials</p>
