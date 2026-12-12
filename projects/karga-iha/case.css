@@ -1,0 +1,125 @@
+:root { --case-ground: #192832; --case-mint: #a5c9c2; }
+
+.case-back { display: flex; padding-block: .75rem; padding-right: 4rem; }
+.case-back .text-link, .case-close a { font-size: .92rem; }
+.case-back .text-link span:first-child, .case-close a:first-child span:first-child { color: var(--paper-accent); }
+.case-back .text-link span:last-child, .case-close a:first-child span:last-child { color: inherit; transform: none; }
+
+.case-hero {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 72% 48%, #2d4451, var(--case-ground) 66%);
+  color: var(--cream);
+}
+.case-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  min-height: min(35rem, 74svh);
+  padding-block: clamp(3.8rem, 9vw, 8rem);
+}
+.case-intro .eyebrow { color: var(--case-mint); }
+.case-intro h1, .case-page h2 {
+  font: 475 clamp(3.8rem, 8.1vw, 7.9rem)/.95 var(--serif);
+  letter-spacing: -.069em;
+  margin: 0;
+}
+.case-intro > p:not(.eyebrow) {
+  max-width: 30ch;
+  margin: 1.15rem 0;
+  color: #e0e8e4;
+  font-size: clamp(1.02rem, 2vw, 1.25rem);
+  line-height: 1.62;
+}
+.case-intro .text-link span:last-child, .case-intro .text-link:hover { color: var(--case-mint); }
+.case-intro :focus-visible { outline-color: var(--case-mint); }
+.case-hero-emblem { display: block; width: 100%; height: auto; }
+
+.case-about, .case-identity { padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+.case-about {
+  display: grid;
+  grid-template-columns: 1.35fr .65fr;
+  align-items: end;
+  gap: clamp(1.4rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--paper-line);
+}
+.case-page h2 { font-size: clamp(2.7rem, 6vw, 5.25rem); }
+.case-about p, .identity-heading p {
+  max-width: 45ch;
+  margin: 1.2rem 0 0;
+  color: var(--paper-muted);
+  font-size: clamp(1.04rem, 1.9vw, 1.2rem);
+  line-height: 1.68;
+}
+.case-facts { margin: 0; }
+.case-facts > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  padding-block: .8rem;
+  border-top: 1px solid var(--paper-line);
+}
+.case-facts dt { color: var(--paper-muted); }
+.case-facts dd { margin: 0; font-weight: 800; }
+
+.identity-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.35rem; }
+.variant-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  margin: 0;
+  padding: .22rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 2rem;
+}
+.variant-switch button {
+  color: var(--paper-ink);
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  min-height: 2.7rem;
+  padding: .4rem .95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.variant-switch [aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); }
+.emblem-stage {
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 2 / 1;
+  border-radius: .85rem;
+  margin: clamp(1.3rem, 4vw, 3rem) 0 0;
+  border: 1px solid var(--paper-line);
+}
+.emblem-layer {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 7.5vw, 6.4rem);
+  transition: opacity .52s ease;
+}
+.emblem-layer img { display: block; width: min(100%, 48rem); height: auto; transition: transform .68s cubic-bezier(.18,.65,.29,1); }
+.emblem-on-dark { background: radial-gradient(ellipse at 50% 40%, #2a4551, var(--case-ground) 76%); }
+.emblem-on-light { background: radial-gradient(ellipse at 50% 40%, #fffef8, #e3e0d3 80%); opacity: 0; }
+.emblem-on-light img, .emblem-stage[data-variant="light"] .emblem-on-dark img { transform: scale(.94); }
+.emblem-stage[data-variant="light"] .emblem-on-light { opacity: 1; }
+.emblem-stage[data-variant="light"] .emblem-on-light img { transform: none; }
+.case-close {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+  border-top: 1px solid var(--paper-line);
+  padding-block: 1.5rem clamp(2.6rem, 7vw, 5rem);
+}
+:root[data-motion="off"] :is(.emblem-layer, .emblem-layer img) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .emblem-layer, .emblem-layer img { transition: none; }
+}
+@media (max-width: 670px) {
+  .case-hero-inner, .case-about { grid-template-columns: 1fr; }
+  .case-hero-inner { min-height: auto; }
+  .case-hero-emblem { max-width: 27rem; margin: 1.2rem auto 0; }
+}
