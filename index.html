@@ -2,151 +2,217 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1b110d">
-  <meta name="description" content="Yusuf Mete Aloğlu’s personal portfolio, web projects and contact information.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="tr_TR">
-  <meta property="og:title" content="Yusuf Mete Aloğlu">
-  <meta property="og:description" content="Web projects and contact information.">
-  <title>Yusuf Mete Aloğlu</title>
-  <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="preload" href="./assets/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./portfolio.css?v=trails">
-  <script>
-    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("intro-pending");
-      setTimeout(() => document.documentElement.classList.remove("intro-pending"), 500);
-    }
-  </script>
-  <script src="./assets/lenis/lenis.min.js" defer></script>
-  <script src="./portfolio.js?v=trails" type="module"></script>
-  <script src="./booking-calendar.js?v=light" type="module"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Yusuf Mete Aloğlu — Portfolio</title>
+  <meta name="description" content="Yusuf Mete Aloğlu'nun web projeleri, etkileşimli tasarım ve yaratıcı kodlama deneyleri.">
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="preload" href="./assets/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./portfolio.css?v=54">
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./opening.js?v=54"></script>
+  <script defer src="./kinetic.js?v=54"></script>
+  <script defer src="./bodie.js"></script>
+  <script defer src="./portfolio.js?v=54"></script>
+  <script defer src="./field.js?v=2"></script>
+  <script defer src="./scan.js?v=3"></script>
+  <script defer src="./western.js?v=54"></script>
 </head>
 <body>
-  <span hidden id="tab-note" data-copy="tabNote">Opens in a new tab</span>
-  <a class="skip-link" href="#work" data-copy="skip">Skip to content</a>
+  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+            <g id="signature-traces">
+          <path pathLength="1" stroke-width="2.2" d="M10 53C17 31 65 -1 62 16C60 32 24 88 61 68Q86 54 112 17"/>
+          <path pathLength="1" stroke-width="4.3" d="M112 17C96 44 65 116 37 132C9 148 4 120 49 98"/>
+          <path pathLength="1" stroke-width="1.9" d="M49 98Q86 80 119 78"/>
+          <path pathLength="1" stroke-width="3.8" d="M109 85C131 48 151 10 155 20C158 27 134 81 140 78Q166 38 187 21C199 13 166 74 174 81Q177 85 196 69"/>
+          <path pathLength="1" stroke-width="2.8" d="M196 69C226 60 217 44 202 59C174 92 225 76 248 41C267 12 251 26 238 53C217 98 250 73 259 65C287 54 276 44 265 55C237 85 280 74 311 54"/>
+          <path pathLength="1" stroke-width="2.2" d="M218 49Q249 43 288 42"/>
+          <path pathLength="1" stroke-width="2" d="M89 118Q151 93 348 77"/>
+        </g>
+          </defs>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19h14V5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
 
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 11a8.2 8.2 0 1 1 2 7M4 4v7h7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
 
-  <fieldset class="language" hidden>
-    <legend class="sr-only" data-copy="language">Site language</legend>
-    <button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-    <button type="button" value="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
-  </fieldset>
+  </svg>
+  <a class="skip" href="#projects" data-en="Skip to projects">Projelere geç</a>
+  <div class="dev-grid" aria-hidden="true"><span>12 COL</span></div>
+  <div class="lang"><button lang="en" aria-label="English" aria-pressed="true">EN</button><button lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button></div>
   <main>
-    <section class="hero" data-scroll-scene aria-labelledby="hero-title">
-      <div class="hero-scene">
-        <div class="hero-center">
-          <svg class="signature" viewBox="-2 -28 688 192" fill="none" aria-hidden="true" focusable="false">
-            <defs>
-              <g id="signature-traces">
-                <!-- Yusuf -->
-                <path pathLength="1" stroke-width="2.5" d="M15 45C-8 30 60 -23 64 -6C69 12 14 76 39 71C61 65 84 12 98 3"/>
-                <path pathLength="1" stroke-width="3.8" d="M98 3C88 16 52 125 21 137C-1 146 -6 122 23 107C43 96 65 89 76 74"/>
-                <path pathLength="1" stroke-width="2.9" d="M76 74C82 68 89 54 93 51C92 60 79 79 85 83C91 88 104 71 112 54C107 65 103 79 108 81C112 83 120 75 125 67"/>
-                <path pathLength="1" stroke-width="2.7" d="M125 67C130 60 134 53 132 50C128 45 124 54 128 60C133 67 138 68 135 76C132 84 121 85 121 80C122 75 136 82 149 68"/>
-                <path pathLength="1" stroke-width="2.8" d="M149 68C153 62 158 53 161 51C158 61 148 78 155 81C161 85 173 70 180 53C176 65 173 77 178 79C184 81 194 70 202 57"/>
-                <path pathLength="1" stroke-width="3.1" d="M202 57C213 41 227 19 223 12C218 3 206 19 199 41C190 69 184 106 172 105C163 105 174 89 190 78C203 69 214 64 226 62"/>
-                <!-- Mete -->
-                <path pathLength="1" stroke-width="2.4" data-lift="80" d="M224 46C241 12 299 -19 286 4C282 12 279 21 274 29"/>
-                <path pathLength="1" stroke-width="3.6" d="M274 29C270 45 256 67 251 78C263 61 281 31 293 24C308 15 296 45 286 67C298 49 310 23 322 19C335 14 322 47 314 67C310 78 317 83 326 76C331 72 336 67 341 62"/>
-                <path pathLength="1" stroke-width="2.7" d="M341 62C349 51 359 48 358 55C357 61 350 65 340 64C333 80 348 84 363 72C371 65 376 56 383 44"/>
-                <path pathLength="1" stroke-width="3.2" d="M383 44C391 30 394 29 389 42C383 55 372 73 379 78C385 82 397 69 402 62"/>
-                <path pathLength="1" stroke-width="2.7" d="M402 62C409 51 419 50 417 56C414 63 407 65 400 66C395 80 409 84 426 72"/>
-                <path pathLength="1" stroke-width="1.8" data-lift="45" d="M361 55C372 54 387 52 399 51"/>
-                <!-- Aloğlu -->
-                <path pathLength="1" stroke-width="3.2" data-lift="95" d="M420 94C447 74 505 -16 512 -10C518 -4 469 88 493 78"/>
-                <path pathLength="1" stroke-width="2.1" data-lift="34" d="M427 69C449 54 496 48 516 53"/>
-                <path pathLength="1" stroke-width="3" d="M493 78C506 64 527 39 530 20C532 10 523 13 516 25C508 39 499 66 506 75C510 81 520 76 527 69"/>
-                <path pathLength="1" stroke-width="2.7" d="M527 69C531 60 541 53 548 56C555 59 549 72 542 76C533 81 526 75 530 66C534 58 541 55 548 56C548 61 555 63 562 59"/>
-                <path pathLength="1" stroke-width="3.1" d="M562 59C575 48 587 54 582 65C577 76 567 80 562 75C555 68 567 55 582 56C575 73 568 102 553 115C544 124 534 123 538 114C544 101 570 85 592 66"/>
-                <path pathLength="1" stroke-width="2.9" d="M592 66C605 54 624 30 624 17C624 8 616 13 609 26C598 46 591 69 598 75C603 81 614 71 623 59"/>
-                <path pathLength="1" stroke-width="2.8" d="M623 59C620 66 615 74 620 77C626 82 639 69 646 54C641 66 637 74 643 77C649 81 663 69 672 59"/>
-                <path pathLength="1" stroke-width="2" data-lift="65" d="M568 43C570 49 577 50 585 41"/>
-                <path pathLength="1" data-flourish="" stroke-width="1.85" data-lift="65" d="M672 59C690 39 668 91 617 100C491 124 277 79 123 129C92 139 116 145 145 139C231 121 314 116 391 120"/>
-              </g>
-            </defs>
-            <use class="signature-guide" href="#signature-traces"/>
-            <g class="signature-ink"></g>
-          </svg>
-          <div class="hero-copy">
-            <h1 id="hero-title"><span>Yusuf Mete</span> <span>Aloğlu</span></h1>
-            <p class="slogan" data-copy="slogan">Stay curious. Create. Improve.</p>
-          </div>
+    <svg class="thread" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+    <div id="top">
+    <section class="hero" aria-labelledby="title" data-node="hero">
+      <header class="wrap">
+        <a class="mark" href="#top" aria-label="Yusuf Mete Aloğlu">YMA<span>.</span></a>
+        <nav id="menu">
+          <a href="#projects" data-en="Projects">Projeler</a>
+          <a href="#playground">Playground</a>
+          <a href="#about" data-en="About">Hakkımda</a>
+          <a href="#contact" data-en="Contact">İletişim</a>
+        </nav>
+        <div class="tools scripted">
+          
+          <button class="round dev" aria-label="Geliştirici modu" data-label="Developer mode" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></button>
+          <button class="round menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menü" data-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
-        <canvas class="hero-motion" aria-hidden="true"></canvas>
-        <div class="scroll-cue" aria-hidden="true"><span data-copy="scroll">Scroll</span><i></i></div>
+      </header>
+      <div class="overture" aria-hidden="true">
+        <canvas></canvas>
+        <svg viewBox="0 0 360 148"></svg>
+      </div>
+      <div class="stage wrap">
+        <div class="intro" data-node="intro">
+          <div class="eyebrow mono"><i class="sun"></i><span data-en="Creative developer">Yaratıcı geliştirici</span></div>
+          <h1 id="title" aria-label="Yusuf Mete Aloğlu"><span>Yusuf Mete</span> <span>Aloğlu<b>.</b></span></h1>
+          <p class="slogan" data-en="Stay curious. Create. Improve.">Merak et. Üret. Geliştir.</p>
+
+        </div>
+        <div class="art" data-node="kinetic">
+          <div class="halo"></div><div class="sunset" aria-hidden="true"></div>
+          <svg class="orbits" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+            <g transform="rotate(-26 400 400)">
+              <ellipse cx="400" cy="400" rx="414" ry="160"/>
+              <circle cx="814" cy="400" r="5"/><circle cx="34" cy="325" r="3"/>
+            </g>
+          </svg>
+          <button class="sculpture" aria-label="Şapkanın rengini değiştir" data-label="Change hat color">
+            <canvas aria-hidden="true"></canvas>
+            <span class="hint"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span data-en="Drag to rotate · Click for color">Sürükle döndür · Tıkla renk değiştir</span></span>
+          </button>
+          <button class="motion-toggle mono" aria-label="Hareketi duraklat" data-label="Pause motion" aria-pressed="false">
+            <span class="pause-icon" aria-hidden="true"></span><span class="scene-number">01 / 03</span>
+          </button>
+          <svg class="signature" viewBox="0 0 360 148" aria-hidden="true"><use href="#signature-traces"/></svg>
+          <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+        </div>
+      </div>
+      <div class="wrap status">
+        
+        <button class="sound mono scripted" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span data-en="Sound off">Ses kapalı</span></button>
       </div>
     </section>
-
-    <div class="portfolio-content" id="work" tabindex="-1">
-      <section class="about-section section shell" id="about" aria-labelledby="about-title">
-        <div class="about-copy">
-          <h2 id="about-title" data-reveal data-copy="about">About</h2>
-          <p data-reveal="about-copy" data-copy="bio">I’m Yusuf Mete Aloğlu. I build websites and experiment with how they move.</p>
-          <p data-reveal data-copy="process">The landscape here is drawn in code. Every ridge moves at a different speed as you scroll.</p>
-          <svg class="sign-off" viewBox="-2 -28 688 192" fill="none" aria-hidden="true"><use href="#signature-traces"/></svg>
-        </div>
-        <figure class="daylight" hidden data-reveal>
-          <canvas width="960" height="720" aria-hidden="true"></canvas>
-          <figcaption>
-            <label for="time" data-copy="light">Move the sun</label>
-            <button type="button" class="save-print"><span data-copy="save">Save print</span> <span aria-hidden="true">↓</span></button>
-          </figcaption>
-          <input id="time" type="range" min="0" max="100" value="24">
-          <div class="endpoints" aria-hidden="true"><span data-copy="dawn">Dawn</span><span data-copy="dusk">Dusk</span></div>
-        </figure>
-      </section>
-
-      <div class="work-band" id="projects">
-        <section class="work-section section shell" aria-labelledby="projects-title">
-          <h2 id="projects-title" data-copy="projects" data-reveal>Projects</h2>
-          <div class="project-list">
-            <article class="project" aria-labelledby="karga-title">
-              <div class="project-body" data-reveal>
-                <div>
-                  <p class="eyebrow" data-copy="projectType">Website</p>
-                  <h3 id="karga-title">Karga İHA</h3>
-                </div>
-                <div class="project-summary">
-                  <p data-copy="projectTeaser">A bilingual website introducing a student team, its identity, and its areas of study.</p>
-                  <a class="text-link" href="./projects/karga-iha/" target="_blank" rel="noopener" aria-describedby="tab-note">
-                    <span data-copy="viewCase">Explore the project</span><span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-              <a class="project-cover" href="./projects/karga-iha/" target="_blank" rel="noopener" aria-describedby="tab-note" aria-label="Open the Karga İHA project details" data-label="projectLink" data-reveal data-tilt>
-                <img src="./assets/karga-iha-cover.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">
-                <span class="project-arrow" aria-hidden="true">↗ <span data-copy="peek">View</span></span>
-              </a>
-            </article>
-          </div>
-        </section>
-
-      </div>
-
-      <div class="return-chapter" id="return-scene" data-scroll-scene aria-hidden="true">
-        <div class="hero-scene return-scene">
-          <canvas class="hero-motion"></canvas>
-        </div>
-      </div>
-
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-inner shell">
-          <h2 id="contact-title" data-reveal data-copy="contact">Contact</h2>
-          <div class="booking-calendar" id="booking-calendar" data-booking-path="yusuf-mete-aloglu-wzncqm/30-dakika" hidden></div>
-          <footer class="contact-footer" data-reveal>
-            <p class="footer-label" data-copy="socials">Socials</p>
-            <a class="footer-links" href="https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/" target="_blank" rel="noopener" aria-describedby="tab-note">
-              <span data-copy="links">All links</span><span aria-hidden="true">↗</span>
-            </a>
-            <a class="footer-email" href="mailto:ymetealoglu@gmail.com" target="_blank" rel="noopener" aria-describedby="tab-note">ymetealoglu@gmail.com</a>
-          </footer>
-        </div>
-      </section>
-
     </div>
+    <div class="crossing" aria-hidden="true">
+      <div class="horizon">
+        <div class="panorama">
+          <div class="landscape"></div>
+          <img src="./assets/vulture.png" alt="" class="hawk">
+        </div>
+        <div class="shutters"></div>
+      </div>
+    </div>
+    <section class="paper section" id="projects" aria-labelledby="work-title" data-node="projects">
+
+      <div class="wrap">
+
+        <h2 id="work-title" data-en="Projects">Projeler</h2>
+        <div class="work-grid">
+          <article data-node="project-01">
+            <button class="work karga" data-show="karga" aria-label="Karga İHA" aria-haspopup="dialog">
+              <span class="flight-lines" aria-hidden="true"></span>
+              <img src="./assets/karga-acik.webp" alt="" width="1192" height="525" loading="lazy">
+              <span class="team-name" aria-hidden="true">KARGA İHA</span>
+            </button>
+            <h3>Karga İHA <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></h3><p data-en="Website">Web sitesi</p>
+          </article>
+          <article data-node="project-02">
+            <button class="work folio" data-show="folio" aria-label="YMA" aria-haspopup="dialog">
+              <span class="outline">YMA.</span><span>YMA<b>.</b></span><span class="outline">YMA.</span>
+            </button>
+            <h3><span data-en="Personal portfolio">Kişisel portfolyo</span> <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></h3>
+            <p data-en="Web design &amp; development">Web tasarımı ve geliştirme</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="playground" class="section" data-node="playground">
+      <div class="wrap">
+
+        <h2>Playground</h2>
+        <figure class="scan-story">
+          <div class="scan-frame">
+            <div class="scan-scene">
+              <img src="./assets/bodie.png" alt="" loading="lazy">
+              <img class="scan-code" src="./assets/bodie-binary-motion.webp" loading="lazy" alt="">
+              <div class="scan-edge" aria-hidden="true"><span>‹ ›</span></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Resim ve kodu karşılaştır" data-label="Compare painting and code">
+            </div>
+            <figcaption><strong>Binary World</strong><span data-en="Drag to compare">Karşılaştırmak için sürükle</span></figcaption>
+          </div>
+        </figure>
+        <div class="lab">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <div class="experiments">
+          <button data-show="binary" aria-haspopup="dialog"><span class="tile binary" aria-hidden="true"></span><span>Binary World<small data-en="From paint to pixels">Boyadan piksele</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button data-show="particles" aria-haspopup="dialog"><span class="tile dots"></span><span>Solar Drift<small data-en="Draw with stardust">Yıldız tozuyla çiz</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button data-show="ink" aria-haspopup="dialog"><span class="tile pen"><svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg></span><span>Signature<small data-en="Writing with curves">Eğrilerle yazı</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button data-show="gravity" aria-haspopup="dialog"><span class="tile orbs"></span><span>Physics<small data-en="Gravity and collisions">Yerçekimi ve çarpışma</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+      </div>
+    </div>
+    </section>
+    <section id="about" class="section paper" data-node="about">
+      <div class="wrap">
+
+        <div class="bio">
+          <figure class="type-art" aria-hidden="true">
+            <div class="type-wheel"><span style="--row:0">YMA<b>.</b></span><span style="--row:1">YMA<b>.</b></span><span style="--row:2">YMA<b>.</b></span><span style="--row:3">YMA<b>.</b></span><span style="--row:4">YMA<b>.</b></span><span style="--row:5">YMA<b>.</b></span><span style="--row:6">YMA<b>.</b></span><span style="--row:7">YMA<b>.</b></span><span style="--row:8">YMA<b>.</b></span><span style="--row:9">YMA<b>.</b></span><span style="--row:10">YMA<b>.</b></span><span style="--row:11">YMA<b>.</b></span><span style="--row:12">YMA<b>.</b></span><span style="--row:13">YMA<b>.</b></span></div>
+            <svg class="signature" viewBox="0 0 360 148"><use href="#signature-traces"/></svg>
+          </figure>
+          <div>
+            <h2 data-en="About me">Hakkımda</h2>
+            <p data-en="Hi, I’m Yusuf Mete. I build websites and experiment with motion, typography and code.">Merhaba, ben Yusuf Mete. Web siteleri geliştiriyor, hareket, tipografi ve kodla deneyler yapıyorum.</p>
+            <p data-en="What happens if a signature keeps going after the pen lifts? Here it turns into a line that follows you down the page. Playground is where I share experiments like this one.">Kalemi kaldırınca imza bitmese ne olur? Bu sitede imzamın son çizgisi sayfa boyunca sana eşlik ediyor. Böyle denemelerimi Playground’da paylaşıyorum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="crossing return-trip" aria-hidden="true">
+      <div class="horizon">
+        <div class="panorama">
+          <div class="landscape"></div>
+          <img src="./assets/vulture.png" alt="" class="hawk">
+        </div>
+        <div class="shutters"></div>
+      </div>
+    </div>
+    <footer class="section" id="contact" data-node="contact">
+      <div class="wrap">
+
+        <h2><span data-en="Let's make something">Birlikte unutulmaz</span><br><span data-en="worth remembering.">bir şeyler üretelim.</span></h2>
+        <div id="booking"></div>
+        <div class="destinations">
+          <a class="links-link" href="https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/" target="_blank" rel="noopener noreferrer"><span data-en="All links">Tüm linkler</span> <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
+        </div>
+        <div class="contacts"><a href="mailto:ymetealoglu@gmail.com">ymetealoglu@gmail.com</a></div>
+      </div>
+    </footer>
   </main>
+  <dialog id="viewer" aria-labelledby="viewer-name">
+    <div class="dialog-head"><h3 id="viewer-name"></h3><button class="round" data-close aria-label="Kapat" data-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="screen"></div>
+    <p class="caption"></p>
+    <div class="controls"></div>
+  </dialog>
+  <dialog id="palette" aria-label="Hızlı menü" data-label="Quick menu">
+    <div class="dialog-head"><span class="mono" data-en="Quick menu">Hızlı menü</span><button class="round" data-close aria-label="Kapat" data-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="jump"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
 </body>
 </html>
+
+
+
