@@ -16,6 +16,8 @@
 
 I work on web projects and personal tools.
 
+Sites: [Portfolio](https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/) · [Links](https://yusuf-mete-aloglu.github.io/links/)
+
 ## Selected Projects
 
 - [Karga İHA](https://github.com/yusuf-mete-aloglu/karga-iha): A site introducing the student team, its work, projects, and events.

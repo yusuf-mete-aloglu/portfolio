@@ -1,149 +1,125 @@
-// The lettering and the WebGL knot share a camera and a scroll position.
-window.createOpening = function (point) {
-  const track = document.querySelector('#top');
-  const hero = track.querySelector('.hero');
-  const layer = track.querySelector('.overture');
-  const canvas = layer.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const mark = layer.querySelector('svg');
-  const button = track.querySelector('.sculpture');
-  const metal = button.querySelector('canvas');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const strokes = Array.from(document.querySelectorAll('#signature-traces path'), path => {
-    const line = path.cloneNode();
-    line.style.strokeDasharray = '1';
-    mark.append(line);
-    return {line, size:line.getTotalLength()};
+// Write the autograph once. Scrolling controls the dissolve, never the pen.
+window.createOpening = function(point){
+  const track=document.querySelector('#top'), hero=track.querySelector('.hero');
+  const mark=hero.querySelector('.overture svg'), art=hero.querySelector('.sculpture');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const paths=Array.from(document.querySelectorAll('#signature-traces path'),p=>p.cloneNode());
+  mark.replaceChildren(...paths);
+  const lengths=paths.map(p=>p.getTotalLength()), total=lengths.reduce((a,b)=>a+b);
+  let delay=0;
+  if(!reduced.matches) paths.forEach((path,i)=>{
+    const duration=2150*lengths[i]/total;
+    path.style.strokeDasharray='1';
+    path.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{
+      duration, delay, fill:'both', easing:i===0?'ease-in':i===paths.length-1?'ease-out':'linear'
+    });
+    delay+=duration+12;
   });
-  const total = strokes.reduce((a,b)=>a+b.size,0);
-  const clamp = x => Math.max(0,Math.min(1,x));
-  function ease(a,b,t) {
-    const x = clamp((t-a)/(b-a));
+  const surface=[],canvas=hero.querySelector('.formation'),ctx=canvas.getContext('2d');
+  const metal=art.querySelector('canvas'), source=document.createElement('canvas');
+  const brush=source.getContext('2d',{willReadFrequently:true});
+  let run=0,last=-1,frame=0,w,h,dx,dy,side,samples=[],wake=()=>{};
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  function ease(a,b,t){
+    const x=clamp((t-a)/(b-a));
     return x*x*(3-2*x);
   }
-  let w,h,dx,dy,side,run=0, particles=[], previous=-1;
-  const raster = document.createElement('canvas');
-  const brush = raster.getContext('2d',{willReadFrequently:true});
-  function measure(){
-    track.classList.toggle('cinematic',!reduced.matches);
-    run = track.offsetHeight-hero.offsetHeight;
-    previous=-1;
-    if(!run){
-      button.inert=false;
-      metal.style.translate='';
-      metal.style.scale='';
-      return;
-    }
-    w=hero.clientWidth;
-    h=Math.min(hero.clientHeight,innerHeight);
-    const box=button.getBoundingClientRect(), base=hero.getBoundingClientRect();
+  // Rasterise only on layout or language changes, never in the scroll loop.
+  function sample(){
+    if(!run)return;
+    w=hero.clientWidth;h=hero.clientHeight;
+    const box=art.getBoundingClientRect(),base=hero.getBoundingClientRect();
     side=box.width;
     dx=w/2-(box.left-base.left+side/2);
-    dy=h/2-(box.top-base.top+side*.48);
-    const dpr=Math.min(2,devicePixelRatio);
-    canvas.width=w*dpr;
-    canvas.height=h*dpr;
-    canvas.style.height=h+'px';
+    dy=h/2-(box.top-base.top+box.height/2);
+    const dpr=Math.min(devicePixelRatio,1.6);
+    canvas.width=w*dpr;canvas.height=h*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    raster.width=w;
-    raster.height=h;
-    const size=Math.floor(Math.min(w*.177,h*.29));
-    brush.font='700 '+size+'px Tight, Arial';
-    brush.textAlign='center';
-    brush.textBaseline='middle';
-    brush.fillStyle='#fff9ef';
-    brush.fillText('Yusuf Mete',w/2,h/2-size*.44,w*.91);
-    brush.fillText('Aloğlu',w/2,h/2+size*.46);
+    source.width=w;source.height=h;
+    const size=Math.min(w*.165,h*.185,210);
+    brush.textAlign='center';brush.textBaseline='middle';
+    brush.fillStyle='#f9edd9';
+    brush.font='460 '+size+'px Frontier,Georgia';
+    brush.fillText('Yusuf Mete',w/2,h*.47-size*.5,w*.9);
+    brush.fillText('Aloğlu',w/2,h*.47+size*.49,w*.91);
+    brush.font='450 '+Math.min(26,Math.max(16,w*.018))+'px Tight,sans-serif';
+    brush.fillStyle='#edb682';
+    brush.fillText(hero.querySelector('.slogan').textContent,w/2,h*.47+size*1.36,w*.89);
     const pixels=brush.getImageData(0,0,w,h).data;
-    particles=[];
-    let seed=751;
+    let seed=107;
     const rand=()=> (seed=seed*16807%2147483647)/2147483647;
-    const step=Math.max(2,Math.round(size/52));
-    for(let y=0;y<h;y+=step) for(let x=0;x<w;x+=step){
-      if(pixels[(y*w+x)*4+3]<90) continue;
-      const angle=rand()*Math.PI*2;
-      const speed=(.25+rand()*.65)*Math.min(w,h);
-      const t=rand()*Math.PI*2;
-      particles.push({x,y, vx:speed*Math.sin(angle),vy:speed*Math.cos(angle),
-        delay:rand()*.09+.055*x/w, ink:rand()<.26, r:step*(.32+rand()*.85),
-        knot:point(t,rand()), offset:rand()-.5});
+    samples=[];
+    const step=Math.max(2,Math.round(size/43));
+    for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
+      if(pixels[(y*w+x)*4+3]<80)continue;
+      const angle=rand()*Math.PI*2,r=Math.min(w,h)*(.07+.38*rand());
+      samples.push({x,y,u:Math.cos(angle)*r,v:Math.sin(angle)*r,
+        delay:rand()*.1+x/w*.05, radius:step*(.38+rand()*.55),index:rand()});
     }
+    wake();
+  }
+  let stamp=0;
+  function update(now=performance.now()){
+
+    frame=0;
+    const target=run?clamp(scrollY/run):1;
+    const dt=Math.min(50,Math.max(1,now-stamp));
+    stamp=now;
+    const gap=target-last;
+    const t=last<0||target<.04||Math.abs(gap)<.00035||scrollY>run+24?target:
+      target-Math.sign(gap)*Math.min(.085,Math.abs(gap))*Math.exp(-dt/112);
+    if(last===t)return;
+    if(t!==target)frame=requestAnimationFrame(update);
+    wake();
+    last=t;
+    const slide=ease(.72,.99,t);
+    track.style.setProperty('--ink-out',ease(.035,.185,t));
+    track.style.setProperty('--reveal',ease(.78,.99,t));
+    track.style.setProperty('--metal',ease(.615,.735,t));
+    track.classList.toggle('landed',t>=.999);
+    document.body.classList.toggle('at-start',t<.78);
+    art.inert=t<.9;
+    metal.style.translate=run?(dx*(1-slide))+'px '+(dy*(1-slide))+'px':'';
+  }
+  function measure(){
+    track.classList.toggle('cinematic',!reduced.matches);
+    run=reduced.matches?0:track.offsetHeight-hero.offsetHeight;
+    last=-1;
+    sample();update();wake();
   }
   new ResizeObserver(measure).observe(hero);
-  reduced.addEventListener('change',measure);
+  new MutationObserver(sample).observe(hero.querySelector('.slogan'),{childList:true});
   document.fonts.ready.then(measure);
+  reduced.addEventListener('change',measure);
+  window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
   measure();
-  const start=performance.now();
-  function draw(p,dt,paused){
-    if(!run) return;
-    // Follow native scroll with a short, frame-rate independent coast.
-    // Cap the lag on fast flicks so the scene keeps up with the sticky section.
-    const target=clamp(scrollY/run);
-    const gap=target-previous;
-    const snap=paused || previous<0 || scrollY>run+innerHeight*.12;
-    const lag=Math.sign(gap)*Math.min(.11,Math.abs(gap))*Math.exp(-dt/.115);
-    const t=snap || Math.abs(lag)*run<.35 ? target : target-lag;
-    const arrival=clamp((performance.now()-start)/1450);
-    if(t===1 && previous===1) return;
-    if(t===previous && t<.335 && arrival===1 && mark.dataset.ready) return {visible:false};
-    if(arrival===1) mark.dataset.ready='yes';
-    const reveal=ease(.82,1,t);
-    const fade=ease(.52,.705,t);
-    const away=ease(.68,1,t);
-    // Overscan keeps the square canvas edges out of the shot during the dolly.
-    const coverage=(Math.max(w+2*Math.abs(dx)*away,h+2*Math.abs(dy)*away)+12)/side;
-    const scale=1+(Math.max(1.86,coverage)-1)*(1-ease(.55,1,away));
-    p.screenScale=scale;
-    p.lens=(1+.38*(1-away))/scale;
-    p.distance=8.25+6.05*away;
-    p.az+=.48*(1-away);
-    p.ax+=.42*(1-away);
-    p.ay-=2.7*(1-away);
-    metal.style.translate=dx*(1-away)+'px '+dy*(1-away)+'px';
-    metal.style.scale=scale;
-    track.style.setProperty('--metal',fade);
-    track.style.setProperty('--reveal',reveal);
-    button.inert=t<.96;
-    track.classList.toggle('immersive',t>.32 && t<.92);
-    layer.hidden=t===1;
-    if(t===1) track.classList.add('landed');
-    else track.classList.remove('landed');
-    previous=t;
-    ctx.clearRect(0,0,w,h);
-    mark.style.opacity=1-ease(.16,.32,t);
-    mark.style.scale=1+ease(.1,.33,t)*.6;
-    let length=total*Math.max(.08+.72*ease(0,1,arrival),ease(0,.17,t));
-    for(const {line,size} of strokes){
-      line.style.strokeDashoffset=1-clamp(length/size);
-      length-=size;
+  return {surface,connect(fn){wake=fn},length:()=>run,draw(p){
+    const t=run?last:1;
+    const drift=1-ease(.67,1,t);
+    p.ay-=drift*.54;p.ax+=drift*.1;p.distance=14.3+1.05*drift;
+    if(!run)return {visible:true};
+    if(t<.75 || !canvas.hidden)ctx.clearRect(0,0,w,h);
+    canvas.hidden=t>=.75;
+    if(t>.09&&t<.385){
+      ctx.globalAlpha=ease(.09,.205,t)*(1-ease(.302,.385,t));
+      ctx.drawImage(source,0,0,w,h);
     }
-    const name=ease(.17,.31,t);
-    if(name>0 && t<.49){
-      ctx.globalAlpha=name*(1-ease(.335,.45,t));
-      ctx.drawImage(raster,0,0);
-    }
-    if(t>.335 && t<.72){
-      const {sin,cos}=Math;
-      const ca=cos(p.az),sa=sin(p.az),cb=cos(p.ay),sb=sin(p.ay),cc=cos(p.ax),sc=sin(p.ax);
-      ctx.globalAlpha=ease(.335,.41,t)*(1-ease(.57,.72,t));
-      for(const a of particles){
-        const k=ease(.34+a.delay,.565+a.delay,t);
-        const burst=4*k*(1-k);
-        const [x,y,z]=a.knot;
-        const u=x*ca-y*sa, v=x*sa+y*ca;
-        const depth=z*cb-u*sb;
-        const f=side*scale*p.lens*p.zoom/(.592*(p.distance-p.zoom*(depth*cc+v*sc)));
-        const tx=w/2+(u*cb+z*sb+a.offset)*f;
-        const ty=h/2-(v*cc-depth*sc+a.offset)*f;
-        const px=a.x+(tx-a.x)*k+(a.vx*.46+w*.15)*burst;
-        const py=a.y+(ty-a.y)*k+a.vy*.28*burst;
-        ctx.fillStyle=a.ink?'#ca8852':'#e4bf89';
-        const radius=a.r*(1-.48*burst);
-        ctx.fillRect(px,py,radius*(1+burst),radius);
+    if(t>.30&&t<.75){
+      ctx.globalAlpha=ease(.30,.365,t)*(1-ease(.62,.75,t));
+      const {sin,cos}=Math,ca=cos(p.az),sa=sin(p.az),cb=cos(p.ay),sb=sin(p.ay),cc=cos(p.ax),sc=sin(p.ax);
+      const focal=side*p.zoom/(2*Math.tan(33*Math.PI/360));
+      for(const dot of samples){
+        const k=ease(.326+dot.delay,.53+dot.delay,t),burst=4*k*(1-k);
+        const [x,y,z]=surface[Math.floor(dot.index*surface.length)]||point(dot.index*6.28,dot.delay*6);
+        const u=x*ca-y*sa,v=x*sa+y*ca,d=z*cb-u*sb;
+        const f=focal/(p.distance-p.zoom*(d*cc+v*sc));
+        const tx=w/2+(u*cb+z*sb)*f,ty=h/2-(v*cc-d*sc)*f;
+        const r=dot.radius*(1-.32*k);
+        ctx.fillStyle=dot.index<.34?'#ca8044':'#f8e3c5';
+        ctx.fillRect(dot.x+(tx-dot.x)*k+dot.u*burst,dot.y+(ty-dot.y)*k+dot.v*burst,r,r);
       }
     }
     ctx.globalAlpha=1;
-    return {visible:fade>0};
-  }
-  return {draw,length:()=>run};
+    return {visible:t>.615,idle:t<.30};
+  }};
 };

@@ -28,8 +28,8 @@
   const smooth = (t) => t * t * (3 - 2 * t);
   function point(a,u=1) {
     const s=Math.sin(a), c=Math.cos(a);
-    return [s*(1.53+1.77*u-.37*u**4*s*s),
-      -.65+.11*u+u**3*(1.04*s**4-.39*c**5)+.05*u*Math.sin(3*a),c*(1.79+1.78*u)];
+    return [s*(1.53+2.02*u-.34*u**4*s*s),
+      -.65+.11*u+u**3*(.93*s**4-.39*c**5)+.05*u*Math.sin(3*a),c*(1.79+1.95*u)];
   }
   function pose(){
     return {zoom:1.03, ax:pitch+.32+rx*.26+.05*Math.cos(time*.65)+displayScroll*.42,
@@ -42,10 +42,10 @@
     scene.add(group,new T.HemisphereLight(0xffeddb,0x91482b,1.1));
     function lamp(color,power,x,y,z){
       const light=new T.DirectionalLight(color,power);
-      light.position.set(x,y,z); scene.add(light);
+      light.position.set(x,y,z); scene.add(light);return light;
     }
-    lamp(0xfff2e2,3.25,-4,6,4);
-    lamp(0xffd3a1,4.1,3,2,-4);
+    const key=lamp(0xfff2e2,3.15,-4,6,4);
+    const rim=lamp(0xffbc77,4.55,3,2,-4);
     lamp(0xffedd5,1.35,-3,-1,-4);
 
     // Poly Haven Brown Leather, CC0. Keep grain scale consistent around the brim.
@@ -59,8 +59,8 @@
     }
     const hide={
       map:hideMap('Diffuse',4),normalMap:hideMap('nor_gl',4),
-      roughnessMap:hideMap('Rough',4),normalScale:new T.Vector2(.64,.64),
-      roughness:.96,side:T.DoubleSide
+      roughnessMap:hideMap('Rough',4),normalScale:new T.Vector2(.54,.54),
+      roughness:.89,side:T.DoubleSide
     };
     hide.map.colorSpace=T.SRGBColorSpace;
     const leather=new T.MeshStandardMaterial({...hide,vertexColors:true});
@@ -79,6 +79,7 @@
         const u=j/rows,a=i*TAU/N,k=j*(N+1)+i;
         const pos=fn(a,u);
         xyz.push(...pos);
+        if(mat===leather && i%2===0 && j%2===0) sequence?.surface.push(pos);
         if(fn===capSurface){
           // Project across the top rather than pinching the grain into a pole.
           uv.push(.5+pos[0]/10,.5+pos[2]/2.5);
@@ -135,17 +136,24 @@
         ring.position.copy(pin.position).multiplyScalar(1.015);ring.rotation.y=a;
       }
     }
-    const colors=[new T.Color(3.1,3.8,5.6),new T.Color(.72,1.2,2.4),new T.Color(5.2,8,14)];
+    const colors=[new T.Color(1.05,1.03,1.21),new T.Color(.72,1.2,2.4),new T.Color(5.2,8,14)];
+    const tint=colors[0].clone(), from=tint.clone();
+    let lastMode=mode;
     return p=>{
+      if(lastMode!==mode){from.copy(tint);lastMode=mode}
+      key.position.set(-4+ry*1.5,6-rx,4);
+      rim.position.set(3-ry,2.5+rx,-4);
+      rim.intensity=3.8+.36*ry;
       // Render at the enlarged display size, including paused close-ups.
       const level=Math.ceil((p.screenScale||1)*2)/2;
-      const side=Math.min(innerWidth<801?1600:2560,Math.ceil(canvas.clientWidth*level*Math.min(2,Math.max(devicePixelRatio,1.55))));
+      const side=Math.min(innerWidth<801?920:1440,Math.ceil(canvas.clientWidth*level*Math.min(2,Math.max(devicePixelRatio,1.55))));
       if(side && canvas.width!==side) renderer.setSize(side,side,false);
       renderer.setViewport(0,0,canvas.width,canvas.height);
       camera.position.z=p.distance||14.3;
       camera.zoom=p.lens||1;camera.updateProjectionMatrix();
       group.rotation.set(p.ax,p.ay,p.az);group.scale.setScalar(p.zoom);
-      leather.color.copy(colors[previous]).lerp(colors[mode],smooth(change)).multiplyScalar(1-.89*scan);
+      tint.copy(from).lerp(colors[mode],smooth(change));
+      leather.color.copy(tint).multiplyScalar(1-.89*scan);
       wires.visible=scan>.01;net.opacity=scan*.85;wires.scale.setScalar(1.007);
       renderer.render(scene,camera);
     };
@@ -169,16 +177,16 @@
   }
   function tick(stamp) {
     frame = 0;
-    if (!visible) return;
+    if (!visible || document.hidden || document.querySelector('dialog[open]')) return;
     const dt = Math.min(0.05, (stamp - last) / 1000);
-    if (!paused && dt < 1 / (innerWidth < 801 ? 32 : 65)) {
+    if (!paused && dt < 1 / (68)) {
       request();
       return;
     }
     last = stamp;
     if (!paused) {
       time += dt;
-      change = Math.min(1, change + dt / 0.94);
+      change = Math.min(1, change + dt / 1.12);
 
       rx += (pointerY - rx) * (1 - Math.exp(-dt * 6));
       ry += (pointerX - ry) * (1 - Math.exp(-dt * 6));
@@ -195,7 +203,7 @@
     const shot = sequence?.draw(p,dt,paused);
     if ((!shot || shot.visible) && scroll < .88) render(p, opening);
     button.style.setProperty('--ring-angle', time * 15 + displayScroll * 155 + 'deg');
-    if (!paused) request();
+    if (!paused && !shot?.idle) request();
   }
   function label() {
     const en = document.documentElement.lang === 'en';
@@ -274,11 +282,12 @@
   const onScroll = () => {
     const runway = sequence?.length() || 0;
     scroll = Math.min(1, Math.max(0, (scrollY - runway) / innerHeight));
-    if (paused && render) request();
+    request();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   document.addEventListener('visibilitychange', request);
+  document.addEventListener('close',request,true);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     request();
@@ -299,6 +308,7 @@
     const T = location.protocol === 'file:' ? null : await import('./vendor/three.min.js').catch(() => null);
     const gl = T && canvas.getContext('webgl2', { alpha: true, antialias: true });
     render = gl ? hat(T, gl) : wire();
+    sequence?.connect(request);
     start = performance.now();
     label();
     request();

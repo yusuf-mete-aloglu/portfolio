@@ -1,4 +1,4 @@
-// One particle index follows four targets as the experiment list scrolls.
+// One particle index follows two targets as the experiment list scrolls.
 (() => {
   const lab = document.querySelector('.lab');
   const canvas = lab.querySelector('canvas');
@@ -38,11 +38,12 @@
   window.addEventListener('scroll',()=>hover=null,{passive:true});
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; wake()}).observe(lab);
   document.addEventListener('visibilitychange',wake);
+  document.addEventListener('close',wake,true);
   reduce.addEventListener('change',mode);
   mode();
   function draw(now){
     frame=0;
-    if(!visible || document.hidden || reduce.matches) return;
+    if(!visible || document.hidden || reduce.matches || document.querySelector('dialog[open]')) return;
     wake();
     if(now-last<24) return;
     const dt=Math.min(.06,(now-last)/1000);
@@ -50,7 +51,7 @@
     phase+=dt;
     const first=rows[0].getBoundingClientRect();
     const center=innerHeight*(innerWidth <= 800 ? .57 : .5);
-    const progress=Math.max(0,Math.min(3,(center-first.top)/first.height-.5));
+    const progress=Math.max(0,Math.min(rows.length-1,(center-first.top)/first.height-.5));
     // Let the illustration settle while its row occupies the reading area.
     const base=Math.floor(progress);
     const target=hover ?? (base+Math.max(0,Math.min(1,(progress-base-.32)/.36)));
@@ -68,23 +69,12 @@
     const t=phase;
     const centers=[[185*cos(t),190*sin(t*.8),168],[-225,220*sin(t+2),115],[240,-240*cos(t*.93),86]];
     const mix = n=>{const x=Math.max(0,Math.min(1,current-n));return x*x*(3-2*x)};
-    const l=mix(0), m=mix(1), n=mix(2), burst=sin(current*Math.PI)**2;
+    const n=mix(0), burst=sin(current*Math.PI)**2;
     for(let i=0;i<count;i++){
       const {a,z,r,b,u,v,x,y}=points[i];
       const angle=a+t*.43;
       const depth=r*sin(angle);
-      let X=370*r*cos(angle), Y=370*z;
-      if(l>0){
-        const radius=157+290*u*u;
-        const theta=a+t*1.6*(1.4-u);
-        const px=radius*cos(theta), py=radius*sin(theta)*.48+z*(9+u*55);
-        X+=l*(px*.92+py*.39-X);
-        Y+=l*(py*.92-px*.39-Y);
-      }
-      if(m>0){
-        X+=m*(x+y*.2+z*5-X);
-        Y+=m*(y-x*.2+sin(t*2+x*.012)*6+v*7-Y);
-      }
+      let X=x+y*.2+z*5,Y=y-x*.2+sin(t*2+x*.012)*6+v*7;
       if(n>0){
         const [cx,cy,R]=centers[b];
         X+=n*(cx+R*r*cos(angle)-X);
@@ -94,9 +84,8 @@
       Y+=burst*70*sin(a+t);
       const bright=u<.31 || (n>.5 && b===0);
       ctx.fillStyle=bright?'#ff6023':'#fff1d7';
-      ctx.globalAlpha=Math.min(1,.55+depth*.4+m*(1-n)*.4);
-      if(l<.5 && i%5===0) ctx.fillText(i%2?'1':'0',X,Y);
-      else {
+      ctx.globalAlpha=Math.min(1,.55+depth*.4+(1-n)*.4);
+      {
         const width=1.8+v*3.8;
         ctx.fillRect(X,Y,width,width);
       }

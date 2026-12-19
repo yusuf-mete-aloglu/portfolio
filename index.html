@@ -8,16 +8,17 @@
   <meta name="description" content="Yusuf Mete Aloğlu'nun web projeleri, etkileşimli tasarım ve yaratıcı kodlama deneyleri.">
   <link rel="icon" href="./assets/favicon.png">
   <link rel="preload" href="./assets/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./portfolio.css?v=54">
+  <link rel="stylesheet" href="./portfolio.css?v=84">
   <script defer src="./vendor/gsap.min.js"></script>
   <script defer src="./vendor/ScrollTrigger.min.js"></script>
-  <script defer src="./opening.js?v=54"></script>
-  <script defer src="./kinetic.js?v=54"></script>
-  <script defer src="./bodie.js"></script>
-  <script defer src="./portfolio.js?v=54"></script>
-  <script defer src="./field.js?v=2"></script>
-  <script defer src="./scan.js?v=3"></script>
-  <script defer src="./western.js?v=54"></script>
+  <script defer src="./opening.js?v=84"></script>
+  <script defer src="./kinetic.js?v=84"></script>
+  <script defer src="./bodie.js?v=84"></script>
+  <script defer src="./portfolio.js?v=84"></script>
+  <script defer src="./field.js?v=84"></script>
+  <script defer src="./western.js?v=84"></script>
+  <script defer src="./scan.js?v=84"></script>
+
 </head>
 <body>
   <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,8 +58,7 @@
       <header class="wrap">
         <a class="mark" href="#top" aria-label="Yusuf Mete Aloğlu">YMA<span>.</span></a>
         <nav id="menu">
-          <a href="#projects" data-en="Projects">Projeler</a>
-          <a href="#playground">Playground</a>
+          <a href="#projects" data-en="Selected Works">Seçili İşler</a>
           <a href="#about" data-en="About">Hakkımda</a>
           <a href="#contact" data-en="Contact">İletişim</a>
         </nav>
@@ -69,14 +69,13 @@
         </div>
       </header>
       <div class="overture" aria-hidden="true">
-        <canvas></canvas>
+        <canvas class="formation"></canvas>
         <svg viewBox="0 0 360 148"></svg>
       </div>
       <div class="stage wrap">
         <div class="intro" data-node="intro">
-          <div class="eyebrow mono"><i class="sun"></i><span data-en="Creative developer">Yaratıcı geliştirici</span></div>
-          <h1 id="title" aria-label="Yusuf Mete Aloğlu"><span>Yusuf Mete</span> <span>Aloğlu<b>.</b></span></h1>
-          <p class="slogan" data-en="Stay curious. Create. Improve.">Merak et. Üret. Geliştir.</p>
+          <h1 tabindex="-1" id="title" aria-label="Yusuf Mete Aloğlu"><span>Yusuf Mete</span> <span>Aloğlu</span></h1>
+          <p class="slogan" data-en="Beyond the next bend.">Bir sonraki virajın ardında.</p>
 
         </div>
         <div class="art" data-node="kinetic">
@@ -98,9 +97,10 @@
           <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
         </div>
       </div>
+
       <div class="wrap status">
+        <button class="wild-toggle" aria-pressed="false" data-en="Hide birds and tumbleweeds">Kuşları ve çalıları gizle</button>
         
-        <button class="sound mono scripted" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span data-en="Sound off">Ses kapalı</span></button>
       </div>
     </section>
     </div>
@@ -117,26 +117,34 @@
 
       <div class="wrap">
 
-        <h2 id="work-title" data-en="Projects">Projeler</h2>
+        <h2 id="work-title" data-en="Selected Works">Seçili İşler</h2>
         <div class="work-grid">
           <article data-node="project-01">
-            <button class="work karga" data-show="karga" aria-label="Karga İHA" aria-haspopup="dialog">
-              <span class="flight-lines" aria-hidden="true"></span>
-              <img src="./assets/karga-acik.webp" alt="" width="1192" height="525" loading="lazy">
-              <span class="team-name" aria-hidden="true">KARGA İHA</span>
+            <button class="work karga" data-show="karga" aria-label="Karga UAV" aria-haspopup="dialog">
+              <img class="crest" src="./assets/karga-acik.webp" alt="">
             </button>
-            <h3>Karga İHA <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></h3><p data-en="Website">Web sitesi</p>
+            <h3>Karga UAV</h3>
           </article>
           <article data-node="project-02">
-            <button class="work folio" data-show="folio" aria-label="YMA" aria-haspopup="dialog">
-              <span class="outline">YMA.</span><span>YMA<b>.</b></span><span class="outline">YMA.</span>
+            <button class="work folio" data-show="folio" aria-label="Kişisel portfolyo" data-label="Personal portfolio" aria-haspopup="dialog">
+              <svg class="folio-mark" viewBox="0 0 360 148" aria-hidden="true"><use href="#signature-traces"/></svg>
             </button>
-            <h3><span data-en="Personal portfolio">Kişisel portfolyo</span> <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></h3>
-            <p data-en="Web design &amp; development">Web tasarımı ve geliştirme</p>
+            <h3 data-en="Personal portfolio">Kişisel portfolyo</h3>
           </article>
         </div>
       </div>
     </section>
+    <!-- İTÜM Portal and Şafak İHA marks from www.kgunes.com/images/brands/ -->
+    <div class="brand-band">
+      <div class="brand-run">
+        <div class="marks">
+          <span class="monogram">YMA</span>
+          <img decoding="sync" loading="eager" src="./assets/itumportal.webp" width="512" height="512" alt="İTÜM Portal">
+          <img decoding="sync" loading="eager" src="./assets/safak.webp" width="512" height="512" alt="Şafak İHA">
+          <img src="./assets/karga-acik.webp" width="1192" height="525" alt="Karga İHA">
+        </div>
+      </div>
+    </div>
     <section id="playground" class="section" data-node="playground">
       <div class="wrap">
 
@@ -145,23 +153,24 @@
           <div class="scan-frame">
             <div class="scan-scene">
               <img src="./assets/bodie.png" alt="" loading="lazy">
-              <img class="scan-code" src="./assets/bodie-binary-motion.webp" loading="lazy" alt="">
+              <img class="scan-code" alt="">
               <div class="scan-edge" aria-hidden="true"><span>‹ ›</span></div>
               <input type="range" min="0" max="100" value="50" aria-label="Resim ve kodu karşılaştır" data-label="Compare painting and code">
             </div>
-            <figcaption><strong>Binary World</strong><span data-en="Drag to compare">Karşılaştırmak için sürükle</span></figcaption>
+            <figcaption><strong><button class="open-binary" data-show="binary" aria-haspopup="dialog">Binary World <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button></strong><span data-en="Drag to compare">Karşılaştırmak için sürükle</span></figcaption>
           </div>
         </figure>
         <div class="lab">
         <canvas class="field" aria-hidden="true"></canvas>
         <div class="experiments">
-          <button data-show="binary" aria-haspopup="dialog"><span class="tile binary" aria-hidden="true"></span><span>Binary World<small data-en="From paint to pixels">Boyadan piksele</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <button data-show="particles" aria-haspopup="dialog"><span class="tile dots"></span><span>Solar Drift<small data-en="Draw with stardust">Yıldız tozuyla çiz</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <button data-show="ink" aria-haspopup="dialog"><span class="tile pen"><svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg></span><span>Signature<small data-en="Writing with curves">Eğrilerle yazı</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <button data-show="gravity" aria-haspopup="dialog"><span class="tile orbs"></span><span>Physics<small data-en="Gravity and collisions">Yerçekimi ve çarpışma</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button data-show="ink" aria-haspopup="dialog"><span class="tile pen"><svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg></span><span>Signature<small data-en="Watch SVG paths trace a signature">SVG eğrileriyle imzanın çizilişini izle</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button data-show="gravity" aria-haspopup="dialog"><span class="tile orbs"></span><span>Physics<small data-en="Test gravity and collisions by throwing objects">Nesneleri fırlatıp çarpışmaları dene</small></span><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
       </div>
     </div>
+    </section>
+    <section class="craft" aria-labelledby="craft-heading">
+      <div class="bridge"><div class="bridge-panel"><h2 class="wrap" id="craft-heading"><span data-en="A stroke becomes a signature.">Bir çizgi imzaya dönüşür.</span> <em data-en="Scroll, and it becomes a path.">Kaydırınca bir yol olur.</em></h2></div></div>
     </section>
     <section id="about" class="section paper" data-node="about">
       <div class="wrap">
@@ -173,8 +182,21 @@
           </figure>
           <div>
             <h2 data-en="About me">Hakkımda</h2>
-            <p data-en="Hi, I’m Yusuf Mete. I build websites and experiment with motion, typography and code.">Merhaba, ben Yusuf Mete. Web siteleri geliştiriyor, hareket, tipografi ve kodla deneyler yapıyorum.</p>
+            <p data-en="I design interfaces, build responsive pages with HTML, CSS and JavaScript, and use Three.js and GSAP for 3D interactions and scroll animation.">Arayüz tasarlıyor, HTML, CSS ve JavaScript ile farklı ekranlara uyumlu sayfalar geliştiriyorum. 3B etkileşimler ve kaydırma animasyonları için Three.js ve GSAP kullanıyorum.</p>
             <p data-en="What happens if a signature keeps going after the pen lifts? Here it turns into a line that follows you down the page. Playground is where I share experiments like this one.">Kalemi kaldırınca imza bitmese ne olur? Bu sitede imzamın son çizgisi sayfa boyunca sana eşlik ediyor. Böyle denemelerimi Playground’da paylaşıyorum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="method">
+      <div class="journey">
+        <div class="rail-frame">
+          <div class="wrap rail-header"><h3 data-en="How I Work">Nasıl çalışıyorum?</h3></div>
+          <div class="rail" tabindex="0" role="region" aria-label="Uzmanlık alanları" data-label="Areas of expertise">
+            <article><div class="specimen type-sample" aria-hidden="true"><div class="wire-sketch"><i></i><i></i><i></i></div></div><h4 data-en="Interface design">Arayüz tasarımı</h4><p data-en="I pair expressive headings with quiet body text and adjust line lengths for smaller screens.">Karakterli başlıkları sade metinlerle eşleştiriyor, satır uzunluğunu küçük ekranlara göre ayarlıyorum.</p></article>
+            <article><div class="specimen" aria-hidden="true"><svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg></div><h4 data-en="Motion on scroll">Kaydırma animasyonları</h4><p data-en="I use SVG and GSAP to draw my signature as you scroll and retrace it as you move back.">SVG ve GSAP ile imzamı kaydırdıkça çiziyor, yukarı döndüğünde aynı yolu tersine izliyorum.</p></article>
+            <article><div class="specimen leather"></div><h4 data-en="Interactive 3D">Etkileşimli 3B</h4><p data-en="I modelled the hat with curves and used light and leather textures in Three.js to give it depth.">Şapkayı eğrilerle modelledim. Three.js içinde ışık ve deri dokularıyla yüzeye derinlik verdim.</p></article>
+            <article><div class="specimen town"></div><h4 data-en="Canvas experiments">Canvas deneyleri</h4><p data-en="In Binary World, I synchronise the town, the bird and the tumbleweeds with your scroll position.">Binary World’de kasabanın dönüşümünü, kuşun uçuşunu ve çalıların hareketini kaydırma konumuna bağlıyorum.</p></article>
           </div>
         </div>
       </div>
@@ -192,7 +214,8 @@
       <div class="wrap">
 
         <h2><span data-en="Let's make something">Birlikte unutulmaz</span><br><span data-en="worth remembering.">bir şeyler üretelim.</span></h2>
-        <div id="booking"></div>
+        <svg class="signature farewell" viewBox="0 0 360 148" aria-hidden="true"><use href="#signature-traces"/></svg>
+        <div id="booking" tabindex="-1" role="region" aria-label="Görüşme takvimi" data-label="Meeting calendar"></div>
         <div class="destinations">
           <a class="links-link" href="https://yusuf-mete-aloglu.github.io/links/" target="_blank" rel="noopener noreferrer"><span data-en="All links">Tüm linkler</span> <svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
         </div>
@@ -200,11 +223,33 @@
       </div>
     </footer>
   </main>
-  <dialog id="viewer" aria-labelledby="viewer-name">
-    <div class="dialog-head"><h3 id="viewer-name"></h3><button class="round" data-close aria-label="Kapat" data-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <dialog id="viewer" aria-labelledby="viewer-name" aria-describedby="viewer-copy">
+    <div class="dialog-head"><button class="round" data-close aria-label="Kapat" data-label="Close">←</button></div>
+    <h2 id="viewer-name"></h2>
+    <p id="viewer-copy" class="caption"></p>
+    <dl class="credits"></dl>
     <div class="screen"></div>
-    <p class="caption"></p>
+    <section class="karga-story" hidden>
+      <article>
+        <a href="./assets/karga-home.webp" target="_blank" rel="noopener noreferrer" aria-label="Takımı ilk bakışta tanıtmak · Ekranı büyüt" data-label="Introducing the team · Enlarge screenshot"><img loading="lazy" src="./assets/karga-home.webp" width="1440" height="900" alt=""></a>
+        <div><h4 data-en="Introducing the team">Takımı ilk bakışta tanıtmak</h4><p data-en="The opening pairs the team emblem with a short introduction. Visitors can meet the team or download its introduction. The Turkish and English pages share the same navigation.">Açılışta takımın amblemi ve kısa tanıtımı var. Ziyaretçi buradan ekibe geçebiliyor veya tanıtım dosyasını indirebiliyor. Türkçe ve İngilizce sayfalar aynı gezinme düzenini kullanıyor.</p></div>
+      </article>
+      <article>
+        <a href="./assets/karga-work.webp" target="_blank" rel="noopener noreferrer" aria-label="Dört çalışma alanı · Ekranı büyüt" data-label="Four areas of work · Enlarge screenshot"><img loading="lazy" src="./assets/karga-work.webp" width="1440" height="1130" alt=""></a>
+        <div><h4 data-en="Four areas of work">Dört çalışma alanı</h4><p data-en="Separate cards explain aircraft design, avionics, autonomous flight software and teamwork. A later revision enlarged the cards and type. The projects section is still awaiting its first entry.">İHA tasarımı, aviyonik, otonom uçuş yazılımları ve ekip çalışması ayrı kartlara bölündü. Daha sonra kartlar ve yazılar büyütüldü. Projeler bölümünde ilk kayıt henüz yayımlanmamış.</p></div>
+      </article>
+      <article>
+        <a href="./assets/karga-process.webp" target="_blank" rel="noopener noreferrer" aria-label="Kaydırmayla ilerleyen süreç · Ekranı büyüt" data-label="A workflow you can scroll through · Enlarge screenshot"><img loading="lazy" src="./assets/karga-process.webp" width="1440" height="1130" alt=""></a>
+        <div><h4 data-en="A workflow you can scroll through">Kaydırmayla ilerleyen süreç</h4><p data-en="Four responsive cards introduce the team’s process from idea to testing. Vertical scrolling was then linked to horizontal movement, with extra reading time for the last card.">Takımın fikirden teste uzanan dört adımı önce farklı ekranlara uyarlanan kartlarla sunuldu. Ardından dikey kaydırma yatay harekete bağlandı. Son kartın okuma süresi uzatıldı.</p></div>
+      </article>
+      <article>
+        <a href="./assets/karga-calendar.webp" target="_blank" rel="noopener noreferrer" aria-label="Takımdan görüşmeye · Ekranı büyüt" data-label="From team to meeting · Enlarge screenshot"><img loading="lazy" src="./assets/karga-calendar.webp" width="1440" height="900" alt=""></a>
+        <div><h4 data-en="From team to meeting">Takımdan görüşmeye</h4><p data-en="The roster and profile links were updated. The booking section was pared back to one embedded Cal.com calendar, with its dark background matched to the page.">Ekip listesi ve profil bağlantıları güncellendi. Görüşme bölümü tek bir Cal.com takvimine indirildi ve takvimin koyu zemini sayfayla bütünleştirildi.</p></div>
+      </article>
+      <p class="limits" data-en="These steps reflect the repository history. The team lists me as Head of Software. Individual ownership of each change and audience metrics are unconfirmed.">Aşamalar deponun değişiklik geçmişine dayanıyor. Takım sayfasında Yazılım Başkanı olarak yer alıyorum. Her değişikliği kimin yaptığı ve ziyaretçi istatistikleri doğrulanmadı.</p>
+    </section>
     <div class="controls"></div>
+    <div class="reader-end"></div>
   </dialog>
   <dialog id="palette" aria-label="Hızlı menü" data-label="Quick menu">
     <div class="dialog-head"><span class="mono" data-en="Quick menu">Hızlı menü</span><button class="round" data-close aria-label="Kapat" data-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
